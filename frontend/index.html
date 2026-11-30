@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王秀宁 · 项目导航</title>
+  <link rel="stylesheet" href="css/wang_index.css">
+</head>
+<body>
+  <!-- ==================== Canvas 粒子背景 ==================== -->
+  <canvas id="wang_canvas_bg"></canvas>
+
+  <!-- ==================== 顶部标识 ==================== -->
+  <header class="wang_header">
+    <div class="wang_brand">
+      <span class="wang_brand_logo">W</span>
+      <div class="wang_brand_text">
+        <div class="wang_brand_name">王秀宁</div>
+        <div class="wang_brand_id">24001010629</div>
+      </div>
+    </div>
+    <div class="wang_datetime" id="wang_datetime">--:--:--</div>
+  </header>
+
+  <!-- ==================== 主体信息 ==================== -->
+  <main class="wang_main">
+    <section class="wang_hero">
+      <div class="wang_hero_badge">
+        <span class="wang_hero_badge_dot"></span>
+        <span id="wang_status_text">后端服务检测中...</span>
+      </div>
+      <h1 class="wang_hero_title">
+        高校科研成果<span class="wang_hero_highlight">展示与管理</span>平台
+      </h1>
+      <div class="wang_hero_meta">
+        <div class="wang_meta_item">
+          <span class="wang_meta_label">项目类别</span>
+          <span class="wang_meta_value wang_tag_mo">模仿</span>
+        </div>
+        <div class="wang_meta_item">
+          <span class="wang_meta_label">技术栈</span>
+          <span class="wang_meta_value wang_tag_tech">Express · MySQL · 原生 JS</span>
+        </div>
+        <div class="wang_meta_item">
+          <span class="wang_meta_label">开发端口</span>
+          <span class="wang_meta_value wang_tag_port">:629</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 页面导航卡片 ==================== -->
+    <section class="wang_nav_section">
+      <h2 class="wang_section_title">
+        <span class="wang_section_title_bar"></span>
+        页面导航
+      </h2>
+      <div class="wang_nav_grid" id="wang_nav_grid">
+        <!-- 首页（当前页） -->
+        <a href="index.html" class="wang_nav_card wang_nav_active">
+          <div class="wang_nav_icon">🏠</div>
+          <div class="wang_nav_body">
+            <div class="wang_nav_name">首页 · 导航中心</div>
+            <div class="wang_nav_desc">项目总览与所有功能页面入口</div>
+          </div>
+          <span class="wang_nav_arrow">→</span>
+        </a>
+
+        <!-- 未来页面占位（可按需替换） -->
+        <div class="wang_nav_card wang_nav_placeholder">
+          <div class="wang_nav_icon">📋</div>
+          <div class="wang_nav_body">
+            <div class="wang_nav_name">成果列表</div>
+            <div class="wang_nav_desc">展示所有科研成果（待开发）</div>
+          </div>
+          <span class="wang_nav_lock">🔒</span>
+        </div>
+
+        <div class="wang_nav_card wang_nav_placeholder">
+          <div class="wang_nav_icon">📊</div>
+          <div class="wang_nav_body">
+            <div class="wang_nav_name">数据可视化</div>
+            <div class="wang_nav_desc">ECharts 多维分析图表（待开发）</div>
+          </div>
+          <span class="wang_nav_lock">🔒</span>
+        </div>
+
+        <div class="wang_nav_card wang_nav_placeholder">
+          <div class="wang_nav_icon">👤</div>
+          <div class="wang_nav_body">
+            <div class="wang_nav_name">个人中心</div>
+            <div class="wang_nav_desc">个人信息与成果管理（待开发）</div>
+          </div>
+          <span class="wang_nav_lock">🔒</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== API 调试快捷 ==================== -->
+    <section class="wang_api_section">
+      <h2 class="wang_section_title">
+        <span class="wang_section_title_bar"></span>
+        后端 API 快速检测
+      </h2>
+      <div class="wang_api_row">
+        <button class="wang_api_btn" onclick="wangTest('/api/health')">GET /api/health</button>
+        <button class="wang_api_btn" onclick="wangTest('/api/db-test')">GET /api/db-test</button>
+      </div>
+      <pre class="wang_api_resp" id="wang_api_resp">等待请求...</pre>
+    </section>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="wang_footer">
+    <span>© 2026 王秀宁 · 学号 24001010629</span>
+    <span class="wang_footer_divider">|</span>
+    <span>Node.js + Express + MySQL</span>
+  </footer>
+
+  <script src="js/wang_index.js"></script>
+</body>
+</html>
