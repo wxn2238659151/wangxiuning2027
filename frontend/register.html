@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大连旅游移动端注册页，选择兴趣标签获得个性化景点推荐。">
+  <title>注册 · 大连旅游</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_user.css">
+</head>
+<body>
+  <div class="wang_app">
+    <!-- ==================== 页头 ==================== -->
+    <header class="wang_header">
+      <a class="wang_header_back" href="login.html" aria-label="返回登录">
+        <span data-wang-icon="back"></span>
+      </a>
+      <h1 class="wang_header_title">注册</h1>
+      <a class="wang_header_action" href="login.html">去登录</a>
+    </header>
+
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main">
+      <section class="wang_auth_hero">
+        <div class="wang_auth_logo">大</div>
+        <h2 class="wang_auth_title">创建你的旅行账号</h2>
+        <p class="wang_auth_subtitle">选好兴趣标签，遇见更适合你的大连</p>
+      </section>
+
+      <form class="wang_card wang_auth_card" id="wang_register_form" novalidate>
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_register_username">用户名</label>
+          <input
+            class="wang_input"
+            id="wang_register_username"
+            name="username"
+            type="text"
+            placeholder="3-20 位字母、数字、下划线或中文"
+            autocomplete="username"
+            maxlength="20"
+          >
+          <p class="wang_field_error" id="wang_register_username_err"></p>
+        </div>
+
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_register_nickname">昵称</label>
+          <input
+            class="wang_input"
+            id="wang_register_nickname"
+            name="nickname"
+            type="text"
+            placeholder="选填，不填默认使用用户名"
+            autocomplete="nickname"
+            maxlength="20"
+          >
+          <p class="wang_field_error" id="wang_register_nickname_err"></p>
+        </div>
+
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_register_password">密码</label>
+          <div class="wang_password_wrap">
+            <input
+              class="wang_input"
+              id="wang_register_password"
+              name="password"
+              type="password"
+              placeholder="至少 6 位"
+              autocomplete="new-password"
+              maxlength="32"
+            >
+            <button
+              class="wang_password_toggle"
+              id="wang_register_toggle"
+              type="button"
+              aria-label="显示密码"
+            >显示</button>
+          </div>
+          <p class="wang_field_error" id="wang_register_password_err"></p>
+        </div>
+
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_register_confirm">确认密码</label>
+          <input
+            class="wang_input"
+            id="wang_register_confirm"
+            name="confirm"
+            type="password"
+            placeholder="请再次输入密码"
+            autocomplete="new-password"
+            maxlength="32"
+          >
+          <p class="wang_field_error" id="wang_register_confirm_err"></p>
+        </div>
+
+        <div class="wang_form_item">
+          <span class="wang_label" id="wang_register_tags_label">兴趣标签（至少选 1 个）</span>
+          <div class="wang_tag_group" id="wang_register_tags" role="group" aria-labelledby="wang_register_tags_label">
+            <button class="wang_tag_option" type="button" data-wang-tag="海滨" aria-pressed="false">海滨</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="亲子" aria-pressed="false">亲子</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="历史" aria-pressed="false">历史</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="海岛" aria-pressed="false">海岛</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="乐园" aria-pressed="false">乐园</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="摄影" aria-pressed="false">摄影</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="美食" aria-pressed="false">美食</button>
+            <button class="wang_tag_option" type="button" data-wang-tag="免费" aria-pressed="false">免费</button>
+          </div>
+          <p class="wang_tag_hint">选中的标签会作为你的偏好，用于「猜你喜欢」推荐</p>
+          <p class="wang_field_error" id="wang_register_tags_err"></p>
+        </div>
+
+        <button class="wang_btn wang_btn_primary wang_btn_block wang_auth_submit" id="wang_register_submit" type="submit">
+          注册并前往登录
+        </button>
+      </form>
+
+      <div class="wang_auth_links">
+        <span>已有账号？</span>
+        <a href="login.html">返回登录</a>
+      </div>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer">
+      <div>© 2026 王秀宁 · 学号 24001010629</div>
+      <div>大连旅游景点介绍网页 · 移动端</div>
+    </footer>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_register.js"></script>
+</body>
+</html>

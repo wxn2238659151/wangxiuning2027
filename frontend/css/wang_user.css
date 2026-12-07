@@ -1,0 +1,1221 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 大连旅游移动端 —— 用户相关页面样式
+ * 覆盖：登录 / 注册 / 我的 / 关于大连
+ * 依赖 wang_main.css 中的变量与公共类，不引用任何外部资源。
+ */
+
+/* ==================== 1. 通用工具 ==================== */
+.wang_hidden {
+  display: none !important;
+}
+
+.wang_visually_hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wang_row_between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wang_text_muted {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wang_color_muted);
+}
+
+.wang_section_card {
+  padding: 14px;
+}
+
+/* ==================== 2. 登录 / 注册：品牌区 ==================== */
+.wang_auth_hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 14px;
+  padding: 24px 20px 22px;
+  color: var(--wang_color_white);
+  background: linear-gradient(135deg, #1a7f9e 0%, #0e4a63 62%, #123f52 100%);
+  border-radius: var(--wang_radius_lg);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_auth_hero::after {
+  content: "";
+  position: absolute;
+  top: -46px;
+  right: -34px;
+  width: 138px;
+  height: 138px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.wang_auth_logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 14px;
+}
+
+.wang_auth_title {
+  position: relative;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.wang_auth_subtitle {
+  position: relative;
+  margin-top: 4px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==================== 3. 登录 / 注册：表单 ==================== */
+.wang_auth_card {
+  padding: 18px 16px 4px;
+}
+
+.wang_auth_card .wang_form_item {
+  margin-bottom: 16px;
+}
+
+.wang_field_error {
+  display: none;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--wang_color_danger);
+}
+
+.wang_field_error_show {
+  display: block;
+}
+
+.wang_input_invalid {
+  border-color: var(--wang_color_danger);
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.12);
+}
+
+.wang_password_wrap {
+  position: relative;
+}
+
+.wang_password_wrap .wang_input {
+  padding-right: 64px;
+}
+
+.wang_password_toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+  border-radius: 6px;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.wang_password_toggle:active {
+  background: rgba(26, 127, 158, 0.1);
+}
+
+.wang_auth_submit {
+  margin-top: 2px;
+}
+
+.wang_auth_links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--wang_color_muted);
+}
+
+.wang_auth_links a {
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+}
+
+/* ==================== 4. 登录态提示条 ==================== */
+.wang_notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wang_color_deep);
+  background: rgba(26, 127, 158, 0.1);
+  border: 1px dashed rgba(26, 127, 158, 0.35);
+  border-radius: 10px;
+}
+
+.wang_notice .wang_icon {
+  width: 16px;
+  height: 16px;
+  color: var(--wang_color_ocean);
+}
+
+.wang_notice a {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+  white-space: nowrap;
+}
+
+/* ==================== 5. 注册：兴趣标签 ==================== */
+.wang_tag_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wang_tag_option {
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--wang_color_text);
+  background: var(--wang_color_white);
+  border: 1px solid var(--wang_color_line);
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.wang_tag_option:active {
+  transform: scale(0.95);
+}
+
+.wang_tag_option_selected {
+  color: var(--wang_color_white);
+  background: var(--wang_color_ocean);
+  border-color: var(--wang_color_ocean);
+  box-shadow: 0 4px 10px rgba(26, 127, 158, 0.22);
+}
+
+.wang_tag_hint {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--wang_color_muted);
+}
+
+/* ==================== 6. 我的：用户卡片 ==================== */
+.wang_profile_card {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+  padding: 20px 16px;
+  color: var(--wang_color_white);
+  background: linear-gradient(135deg, #1a7f9e 0%, #0e4a63 100%);
+  border-radius: var(--wang_radius_lg);
+  box-shadow: var(--wang_shadow_lg);
+}
+
+.wang_profile_card::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  bottom: -56px;
+  width: 170px;
+  height: 170px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.wang_profile_top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wang_profile_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--wang_color_deep);
+  background: linear-gradient(135deg, #ffffff, #d9eef4);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.wang_profile_info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wang_profile_nickname {
+  overflow: hidden;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wang_profile_username {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.wang_profile_badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.wang_role_badge {
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+}
+
+.wang_role_badge_admin {
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 122, 69, 0.92);
+  border-color: transparent;
+}
+
+.wang_profile_hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ==================== 7. 未登录引导 ==================== */
+.wang_guest_card {
+  margin-bottom: 16px;
+  padding: 24px 18px;
+  text-align: center;
+}
+
+.wang_guest_avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 12px;
+  color: var(--wang_color_ocean);
+  background: rgba(26, 127, 158, 0.1);
+  border: 1px solid rgba(26, 127, 158, 0.22);
+  border-radius: 50%;
+}
+
+.wang_guest_avatar .wang_icon {
+  width: 30px;
+  height: 30px;
+}
+
+.wang_guest_title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wang_guest_text {
+  margin: 6px 0 16px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--wang_color_muted);
+}
+
+.wang_guest_actions {
+  display: flex;
+  gap: 10px;
+}
+
+.wang_guest_actions .wang_btn {
+  flex: 1 1 0;
+}
+
+/* ==================== 8. 偏好标签云 ==================== */
+.wang_tag_cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.wang_tag_chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  font-size: 13px;
+  color: var(--wang_color_deep);
+  background: rgba(26, 127, 158, 0.1);
+  border: 1px solid rgba(26, 127, 158, 0.22);
+  border-radius: 999px;
+}
+
+.wang_tag_chip_weight {
+  font-size: 10px;
+  color: var(--wang_color_muted);
+}
+
+.wang_tag_chip_remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--wang_color_white);
+  background: rgba(26, 127, 158, 0.55);
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.wang_tag_chip_remove:active {
+  background: var(--wang_color_danger);
+}
+
+.wang_tag_picker_title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+}
+
+.wang_tag_picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wang_tag_option_small {
+  padding: 5px 12px;
+  font-size: 12px;
+}
+
+.wang_empty_inline {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wang_color_muted);
+}
+
+/* ==================== 9. 行程篮 ==================== */
+.wang_basket_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wang_basket_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  background: #fbf8f2;
+  border: 1px solid var(--wang_color_line);
+  border-radius: 12px;
+}
+
+.wang_basket_thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #dbeef4, #b9dbe5);
+  border-radius: 10px;
+}
+
+.wang_basket_thumb img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wang_basket_letter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--wang_color_ocean);
+}
+
+.wang_basket_info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wang_basket_name {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wang_basket_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.wang_basket_tags .wang_tag {
+  padding: 1px 7px;
+  font-size: 10px;
+}
+
+.wang_icon_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  color: var(--wang_color_muted);
+  background: #f1ece1;
+  border-radius: 9px;
+  transition: color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.wang_icon_btn:active {
+  transform: scale(0.92);
+}
+
+.wang_icon_btn .wang_icon {
+  width: 17px;
+  height: 17px;
+}
+
+.wang_icon_btn_danger {
+  color: var(--wang_color_danger);
+  background: rgba(217, 83, 79, 0.1);
+}
+
+.wang_basket_actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.wang_link_btn {
+  font-size: 12px;
+  color: var(--wang_color_muted);
+  text-decoration: underline;
+}
+
+.wang_link_btn_danger {
+  color: var(--wang_color_danger);
+}
+
+.wang_empty_soft {
+  padding: 24px 12px;
+}
+
+.wang_empty_soft .wang_icon {
+  width: 34px;
+  height: 34px;
+}
+
+.wang_empty_soft p {
+  font-size: 12px;
+}
+
+.wang_empty_soft a {
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+}
+
+/* ==================== 10. AI 行程规划 ==================== */
+.wang_ai_field {
+  margin-bottom: 13px;
+}
+
+.wang_ai_label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wang_option_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wang_option {
+  position: relative;
+  display: inline-flex;
+}
+
+.wang_option_input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wang_option_text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 8px 14px;
+  font-size: 13px;
+  color: var(--wang_color_text);
+  background: var(--wang_color_white);
+  border: 1px solid var(--wang_color_line);
+  border-radius: 10px;
+  transition: color 0.2s ease, background 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_option_input:checked + .wang_option_text {
+  color: var(--wang_color_white);
+  background: var(--wang_color_ocean);
+  border-color: var(--wang_color_ocean);
+  box-shadow: 0 4px 10px rgba(26, 127, 158, 0.22);
+}
+
+.wang_option_input:focus-visible + .wang_option_text {
+  outline: 2px solid var(--wang_color_ocean);
+  outline-offset: 2px;
+}
+
+.wang_ai_hint {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wang_color_muted);
+}
+
+.wang_ai_hint a {
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+}
+
+/* ==================== 11. AI 行程时间轴 ==================== */
+.wang_ai_result {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_ai_result_title {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.wang_timeline {
+  position: relative;
+  padding-left: 18px;
+}
+
+.wang_timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(26, 127, 158, 0.5),
+    rgba(255, 122, 69, 0.35)
+  );
+  border-radius: 2px;
+}
+
+.wang_timeline_item {
+  position: relative;
+  margin-bottom: 10px;
+  padding: 12px;
+  background: #fbf8f2;
+  border: 1px solid var(--wang_color_line);
+  border-radius: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wang_timeline_item_show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wang_timeline_item::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: -20px;
+  width: 8px;
+  height: 8px;
+  background: var(--wang_color_white);
+  border: 3px solid var(--wang_color_ocean);
+  border-radius: 50%;
+}
+
+.wang_timeline_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wang_timeline_time {
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wang_color_white);
+  background: var(--wang_color_ocean);
+  border-radius: 999px;
+}
+
+.wang_timeline_spot {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wang_supplement_badge {
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--wang_color_coral);
+  background: rgba(255, 122, 69, 0.12);
+  border: 1px solid rgba(255, 122, 69, 0.35);
+  border-radius: 999px;
+}
+
+.wang_timeline_activity {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--wang_color_text);
+}
+
+.wang_timeline_tip {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--wang_color_muted);
+}
+
+.wang_timeline_tip .wang_icon {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  margin-top: 3px;
+}
+
+.wang_ai_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wang_ai_actions .wang_btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+/* ==================== 12. 已保存行程 ==================== */
+.wang_trip_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wang_trip_card {
+  padding: 12px 14px;
+  background: #fbf8f2;
+  border: 1px solid var(--wang_color_line);
+  border-radius: 12px;
+}
+
+.wang_trip_head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.wang_trip_title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.wang_trip_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--wang_color_muted);
+}
+
+.wang_trip_meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wang_trip_meta .wang_icon {
+  width: 12px;
+  height: 12px;
+}
+
+.wang_trip_toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+}
+
+.wang_trip_toggle .wang_icon {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.25s ease;
+}
+
+.wang_trip_toggle_open .wang_icon {
+  transform: rotate(90deg);
+}
+
+.wang_trip_items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_trip_item_row {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wang_trip_item_time {
+  flex: 0 0 56px;
+  font-weight: 600;
+  color: var(--wang_color_ocean);
+  word-break: break-all;
+}
+
+.wang_trip_item_text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--wang_color_text);
+}
+
+/* ==================== 13. 管理端入口 ==================== */
+.wang_admin_card {
+  display: block;
+  margin-bottom: 18px;
+  padding: 14px;
+  background: linear-gradient(135deg, #fff8f2, #ffffff);
+  border: 1px dashed rgba(255, 122, 69, 0.55);
+  border-radius: var(--wang_radius);
+  box-shadow: 0 4px 14px rgba(255, 122, 69, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_admin_card:active {
+  transform: scale(0.99);
+  box-shadow: 0 2px 8px rgba(255, 122, 69, 0.14);
+}
+
+.wang_admin_head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wang_color_deep);
+}
+
+.wang_admin_head .wang_icon {
+  width: 20px;
+  height: 20px;
+  color: var(--wang_color_coral);
+}
+
+.wang_admin_go {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--wang_color_coral);
+}
+
+.wang_admin_url {
+  display: block;
+  margin: 8px 0;
+  padding: 8px 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--wang_color_deep);
+  word-break: break-all;
+  background: var(--wang_color_white);
+  border: 1px solid var(--wang_color_line);
+  border-radius: 8px;
+}
+
+.wang_admin_note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+}
+
+.wang_admin_note .wang_icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* ==================== 14. 退出登录 ==================== */
+.wang_logout_btn {
+  display: flex;
+  width: 100%;
+  margin-top: 4px;
+  color: var(--wang_color_danger);
+  background: var(--wang_color_white);
+  border-color: rgba(217, 83, 79, 0.4);
+}
+
+/* ==================== 15. 关于大连 ==================== */
+.wang_about_hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border-radius: var(--wang_radius_lg);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_about_hero_img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.wang_about_hero_mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  color: var(--wang_color_white);
+  background: linear-gradient(
+    180deg,
+    rgba(14, 74, 99, 0) 34%,
+    rgba(10, 45, 60, 0.84) 100%
+  );
+}
+
+.wang_about_hero_title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.wang_about_hero_text {
+  margin-top: 2px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.wang_gull {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 36px;
+  height: 14px;
+  animation: wangGullFloat 6s ease-in-out infinite;
+}
+
+.wang_gull::before,
+.wang_gull::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 18px;
+  height: 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+}
+
+.wang_gull::before {
+  left: 0;
+  transform: rotate(-12deg);
+}
+
+.wang_gull::after {
+  right: 0;
+  transform: rotate(12deg);
+}
+
+@keyframes wangGullFloat {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-8px, -6px);
+  }
+}
+
+.wang_wave_box {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 32px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wang_wave {
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 45% 45% 0 0 / 62% 62% 0 0;
+  animation: wangWaveMove 8s linear infinite;
+}
+
+.wang_wave_2 {
+  bottom: 5px;
+  height: 80%;
+  background: rgba(255, 255, 255, 0.12);
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+@keyframes wangWaveMove {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(12%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.wang_about_section {
+  margin-bottom: 14px;
+  padding: 14px;
+  background: var(--wang_color_white);
+  border-radius: var(--wang_radius);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_about_section h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wang_about_section h2 .wang_icon {
+  width: 18px;
+  height: 18px;
+  color: var(--wang_color_ocean);
+}
+
+.wang_about_section p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #37505c;
+}
+
+.wang_about_section p + p {
+  margin-top: 6px;
+}
+
+.wang_about_list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wang_about_list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #37505c;
+}
+
+.wang_about_list li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 2px;
+  width: 5px;
+  height: 5px;
+  background: var(--wang_color_coral);
+  border-radius: 50%;
+}
+
+.wang_about_list strong {
+  color: var(--wang_color_deep);
+}
+
+.wang_nav_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wang_nav_link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--wang_color_text);
+  background: #fbf8f2;
+  border: 1px solid var(--wang_color_line);
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wang_nav_link:active {
+  background: #f1eadc;
+  transform: scale(0.99);
+}
+
+.wang_nav_link .wang_icon {
+  width: 17px;
+  height: 17px;
+  color: var(--wang_color_ocean);
+}
+
+.wang_nav_arrow {
+  margin-left: auto;
+  color: var(--wang_color_muted);
+}
+
+.wang_nav_current {
+  color: var(--wang_color_white);
+  background: linear-gradient(
+    135deg,
+    var(--wang_color_ocean),
+    var(--wang_color_deep)
+  );
+  border-color: transparent;
+}
+
+.wang_nav_current .wang_icon,
+.wang_nav_current .wang_nav_arrow {
+  color: var(--wang_color_white);
+}
+
+/* ==================== 16. 响应式 ==================== */
+@media (max-width: 340px) {
+  .wang_auth_hero {
+    padding: 20px 16px 18px;
+  }
+
+  .wang_profile_avatar {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  .wang_trip_item_time {
+    flex-basis: 48px;
+  }
+
+  .wang_option_text {
+    min-width: 58px;
+    padding: 8px 10px;
+  }
+}
+
+@media (min-width: 414px) {
+  .wang_auth_title {
+    font-size: 23px;
+  }
+
+  .wang_profile_nickname {
+    font-size: 20px;
+  }
+
+  .wang_timeline_activity {
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wang_gull,
+  .wang_wave {
+    animation: none;
+  }
+}

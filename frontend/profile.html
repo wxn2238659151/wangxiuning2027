@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大连旅游移动端「我的」页面：偏好标签、行程篮、AI 行程规划、已保存行程与管理端入口。">
+  <title>我的 · 大连旅游</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_user.css">
+</head>
+<body>
+  <div class="wang_app">
+    <!-- ==================== 页头 ==================== -->
+    <header class="wang_header">
+      <a class="wang_header_back" href="index.html" aria-label="返回首页">
+        <span data-wang-icon="back"></span>
+      </a>
+      <h1 class="wang_header_title">我的</h1>
+      <a class="wang_header_action" href="about.html">关于大连</a>
+    </header>
+
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main">
+      <!-- 未登录引导 -->
+      <section class="wang_card wang_guest_card wang_hidden" id="wang_guest_card">
+        <div class="wang_guest_avatar">
+          <span data-wang-icon="user"></span>
+        </div>
+        <h2 class="wang_guest_title">还没有登录</h2>
+        <p class="wang_guest_text">登录后可同步偏好标签、使用 AI 行程规划，<br>并把行程保存到云端。</p>
+        <div class="wang_guest_actions">
+          <a class="wang_btn wang_btn_primary" href="login.html?redirect=profile.html">立即登录</a>
+          <a class="wang_btn wang_btn_ghost" href="register.html">注册账号</a>
+        </div>
+      </section>
+
+      <!-- 已登录用户卡 -->
+      <section class="wang_profile_card wang_hidden" id="wang_profile_card">
+        <div class="wang_profile_top">
+          <div class="wang_profile_avatar" id="wang_profile_avatar">王</div>
+          <div class="wang_profile_info">
+            <div class="wang_profile_nickname" id="wang_profile_nickname">游客</div>
+            <div class="wang_profile_username" id="wang_profile_username">@guest</div>
+            <div class="wang_profile_badges">
+              <span class="wang_role_badge" id="wang_profile_role">普通用户</span>
+            </div>
+          </div>
+        </div>
+        <p class="wang_profile_hint" id="wang_profile_hint">已选偏好 0 个 · 行程篮 0 个景点</p>
+      </section>
+
+      <!-- 管理端入口（必须醒目） -->
+      <a class="wang_admin_card" id="wang_admin_card" href="/admin/index.html">
+        <div class="wang_admin_head">
+          <span data-wang-icon="admin"></span>
+          <span>管理端</span>
+          <span class="wang_admin_go">进入后台 →</span>
+        </div>
+        <code class="wang_admin_url" id="wang_admin_url">http://localhost:629/admin/index.html</code>
+        <p class="wang_admin_note">
+          <span data-wang-icon="user"></span>
+          需管理员账号登录
+        </p>
+      </a>
+
+      <!-- 我的偏好 -->
+      <section class="wang_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">我的偏好</h2>
+          <span class="wang_text_muted" id="wang_pref_status">自动保存</span>
+        </div>
+        <div class="wang_card wang_section_card">
+          <div class="wang_tag_cloud" id="wang_pref_cloud"></div>
+          <div class="wang_tag_picker_title">点击标签添加偏好</div>
+          <div class="wang_tag_picker" id="wang_pref_picker"></div>
+        </div>
+      </section>
+
+      <!-- 我的行程篮 -->
+      <section class="wang_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">我的行程篮</h2>
+          <a class="wang_more" href="list.html">去添加<span data-wang-icon="arrow"></span></a>
+        </div>
+        <div class="wang_card wang_section_card">
+          <div class="wang_basket_list" id="wang_basket_list"></div>
+          <div class="wang_empty wang_empty_soft wang_hidden" id="wang_basket_empty">
+            <span data-wang-icon="ticket"></span>
+            <p>行程篮还是空的，去<a href="list.html">景点列表</a>挑选喜欢的地方吧</p>
+          </div>
+          <div class="wang_basket_actions wang_hidden" id="wang_basket_actions">
+            <button class="wang_link_btn wang_link_btn_danger" id="wang_basket_clear" type="button">清空行程篮</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI 行程规划 -->
+      <section class="wang_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">AI 行程规划</h2>
+          <span class="wang_text_muted" id="wang_ai_count">已选 0 个景点</span>
+        </div>
+        <div class="wang_card wang_section_card">
+          <div class="wang_ai_field">
+            <div class="wang_ai_label">游玩天数</div>
+            <div class="wang_option_group">
+              <label class="wang_option">
+                <input class="wang_option_input" type="radio" name="wang_ai_days" value="1" checked>
+                <span class="wang_option_text">1 日</span>
+              </label>
+              <label class="wang_option">
+                <input class="wang_option_input" type="radio" name="wang_ai_days" value="2">
+                <span class="wang_option_text">2 日</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="wang_ai_field">
+            <div class="wang_ai_label">行程节奏</div>
+            <div class="wang_option_group">
+              <label class="wang_option">
+                <input class="wang_option_input" type="radio" name="wang_ai_pace" value="轻松" checked>
+                <span class="wang_option_text">轻松</span>
+              </label>
+              <label class="wang_option">
+                <input class="wang_option_input" type="radio" name="wang_ai_pace" value="紧凑">
+                <span class="wang_option_text">紧凑</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="wang_btn wang_btn_primary wang_btn_block" id="wang_ai_submit" type="button">
+            <span data-wang-icon="star"></span>
+            <span id="wang_ai_submit_text">AI 帮我规划</span>
+          </button>
+          <p class="wang_ai_hint" id="wang_ai_hint">AI 会基于行程篮景点与偏好生成时间轴行程。</p>
+
+          <div class="wang_ai_result wang_hidden" id="wang_ai_result">
+            <div class="wang_ai_result_title" id="wang_ai_result_title"></div>
+            <div class="wang_timeline" id="wang_ai_timeline"></div>
+            <div class="wang_ai_actions">
+              <button class="wang_btn wang_btn_primary" id="wang_ai_save" type="button">保存行程</button>
+              <button class="wang_btn wang_btn_ghost" id="wang_ai_reset" type="button">重新规划</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 已保存行程 -->
+      <section class="wang_section wang_hidden" id="wang_trip_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">我的已保存行程</h2>
+          <button class="wang_link_btn" id="wang_trip_refresh" type="button">刷新</button>
+        </div>
+        <div class="wang_card wang_section_card">
+          <div class="wang_trip_list" id="wang_trip_list"></div>
+          <div class="wang_empty wang_empty_soft wang_hidden" id="wang_trip_empty">
+            <span data-wang-icon="calendar"></span>
+            <p id="wang_trip_empty_text">还没有保存的行程，先用 AI 规划一条吧</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 退出登录 -->
+      <button class="wang_btn wang_logout_btn wang_hidden" id="wang_logout" type="button">
+        <span data-wang-icon="logout"></span>
+        退出登录
+      </button>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer">
+      <div>© 2026 王秀宁 · 学号 24001010629</div>
+      <div>大连旅游景点介绍网页 · 移动端</div>
+    </footer>
+
+    <!-- ==================== 底部导航 ==================== -->
+    <nav class="wang_bottom_nav" aria-label="底部导航">
+      <a class="wang_bottom_nav_item" href="index.html" data-wang-nav="home">
+        <span data-wang-icon="home"></span>
+        <span>首页</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="list.html" data-wang-nav="list">
+        <span data-wang-icon="list"></span>
+        <span>景点</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="search.html" data-wang-nav="search">
+        <span data-wang-icon="search"></span>
+        <span>搜索</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="profile.html" data-wang-nav="profile">
+        <span data-wang-icon="user"></span>
+        <span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_profile.js"></script>
+</body>
+</html>

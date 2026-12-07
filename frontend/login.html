@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="大连旅游移动端登录页，登录后可保存行程与偏好。">
+  <title>登录 · 大连旅游</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_user.css">
+</head>
+<body>
+  <div class="wang_app">
+    <!-- ==================== 页头 ==================== -->
+    <header class="wang_header">
+      <a class="wang_header_back" href="index.html" aria-label="返回首页">
+        <span data-wang-icon="back"></span>
+      </a>
+      <h1 class="wang_header_title">登录</h1>
+      <a class="wang_header_action" href="register.html">注册</a>
+    </header>
+
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main">
+      <section class="wang_auth_hero">
+        <div class="wang_auth_logo">大</div>
+        <h2 class="wang_auth_title">大连旅游</h2>
+        <p class="wang_auth_subtitle">山海相拥 · 浪漫之都 · 登录后开启专属行程</p>
+      </section>
+
+      <form class="wang_card wang_auth_card" id="wang_login_form" novalidate>
+        <div class="wang_notice wang_hidden" id="wang_login_notice">
+          <span data-wang-icon="user"></span>
+          <span id="wang_login_notice_text">当前已登录</span>
+          <a href="profile.html">前往我的</a>
+        </div>
+
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_login_username">用户名</label>
+          <input
+            class="wang_input"
+            id="wang_login_username"
+            name="username"
+            type="text"
+            placeholder="请输入 3-20 位用户名"
+            autocomplete="username"
+            maxlength="20"
+          >
+          <p class="wang_field_error" id="wang_login_username_err"></p>
+        </div>
+
+        <div class="wang_form_item">
+          <label class="wang_label" for="wang_login_password">密码</label>
+          <div class="wang_password_wrap">
+            <input
+              class="wang_input"
+              id="wang_login_password"
+              name="password"
+              type="password"
+              placeholder="请输入 6 位以上密码"
+              autocomplete="current-password"
+              maxlength="32"
+            >
+            <button
+              class="wang_password_toggle"
+              id="wang_login_toggle"
+              type="button"
+              aria-label="显示密码"
+            >显示</button>
+          </div>
+          <p class="wang_field_error" id="wang_login_password_err"></p>
+        </div>
+
+        <button class="wang_btn wang_btn_primary wang_btn_block wang_auth_submit" id="wang_login_submit" type="submit">
+          登 录
+        </button>
+      </form>
+
+      <div class="wang_auth_links">
+        <a href="register.html">还没有账号？立即注册</a>
+        <a href="index.html">返回首页</a>
+      </div>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer">
+      <div>© 2026 王秀宁 · 学号 24001010629</div>
+      <div>大连旅游景点介绍网页 · 移动端</div>
+    </footer>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_login.js"></script>
+</body>
+</html>
