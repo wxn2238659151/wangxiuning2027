@@ -1,0 +1,27 @@
+# Checklist
+
+- [ ] 前台存在 8 个页面：index、list、detail、search、login、register、profile、about，均含页头/主体/页脚和 viewport
+- [ ] 移动端在 375px、414px、480px 视口下无横向滚动，布局使用 Flex/Grid
+- [ ] 首页包含轮播图、分类 tab、「猜你喜欢」推荐区
+- [ ] 列表页支持分类筛选与分页，数据来自 `/api/attractions/list`
+- [ ] 详情页通过 `detail.html?id=` 传参并按 id 渲染，详情内容多于列表项
+- [ ] 搜索页支持关键词搜索与搜索历史，接口为 `/api/attractions/search`
+- [ ] 前台接口不少于 5 个，且包含列表、详情、搜索
+- [ ] 注册/登录可用，密码加盐哈希存储，登录态刷新后保持
+- [ ] 未登录访问后台管理接口返回 401，后台页面跳转登录页
+- [ ] 后台管理 3 个实体（景点、用户、行程）均具备列表、搜索、分页、新增、编辑、删除
+- [ ] 后台仪表盘 ECharts 图表数据来自 `/api/admin/stat/overview`，非写死
+- [ ] 「我的」页面显示并可点击管理端首页地址 `http://localhost:629/admin/index.html`
+- [ ] `POST /api/ai/trip` 实际调用硅基流动大模型并返回可渲染的结构化行程
+- [ ] 前端源码与网络请求中不出现 LLM API Key
+- [ ] 推荐算法按标签加权相似度输出「猜你喜欢」，无偏好时降级热门
+- [ ] JS 效果 ≥6 个：轮播、tab、搜索过滤、滚动监听、localStorage、表单校验
+- [ ] 动画 ≥3 处，覆盖 transition、animation、Canvas
+- [ ] 三张表均建立，且每表测试数据 ≥8 条，SQL 全部记录在 `backend/wang_database.md`
+- [ ] 依据 `wang_database.md` 可在新环境完整重建数据库
+- [ ] 所有接口记录在 `backend/wang_interface.md`，含请求参数与响应示例
+- [ ] `wangxiuning_prompt.md` 已追加本次提示词记录
+- [ ] 页面无任何 CDN 外链，图片/图标/字体均在 `frontend/images`、`frontend/fonts`
+- [ ] CSS 类名、JS 变量/函数、表名均以 `wang_` 开头，文件头含姓名/学号/时间/大模型
+- [ ] 前端将接口返回与错误输出到浏览器控制台
+- [ ] Git 已按功能粒度提交，工作区无 node_modules 与 .env 入库

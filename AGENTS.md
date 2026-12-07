@@ -48,3 +48,30 @@
   `console.error`）；
 - 新建 HTML 页面后，在 `frontend/index.html` 中追加超链接入口；
   文件名包含 `detail` 的页面除外
+- 图标从 `iconfont/` 目录中选择并下载到 `frontend/fonts/` 目录
+- 根据页面需要寻找合适的图片并下载到 `frontend/images/` 目录；
+  图片文件名不得包含汉字，命名需有意义（如 `doctor-avatar.png`）
+
+## 大连旅游移动端项目补充约定
+
+- 项目名称：**大连旅游景点介绍网页**（移动端）。
+- 移动端适配：每个页面必须声明 `<meta name="viewport" content="width=device-width, initial-scale=1.0">`，
+  页面内容最大宽度 `480px` 并水平居中，在 375px–480px 视口下不得出现横向滚动。
+- 前台 8 个页面（`frontend/`）：
+  1. `index.html` 首页（轮播、分类、猜你喜欢）
+  2. `list.html` 景点列表
+  3. `detail.html` 景点详情（URL 传参 `id`）
+  4. `search.html` 搜索
+  5. `login.html` 登录
+  6. `register.html` 注册
+  7. `profile.html` 我的（含管理端首页入口 `http://localhost:629/admin/index.html`）
+  8. `about.html` 关于大连
+- 后台管理页面（`frontend/admin/`）：
+  1. `index.html` 仪表盘
+  2. `attractions.html` 景点管理
+  3. `users.html` 用户管理
+  4. `trips.html` 行程管理
+- 所有图片、图标、字体、脚本、样式必须本地化，**禁止引用任何 CDN 外链**（ECharts 使用本地文件）。
+- 照片统一放在 `frontend/images/`，图标统一放在 `frontend/fonts/`。
+- 所有接口以 `/api/` 为前缀，端口固定 `629`，后端用 `express.static` 托管 `frontend/`。
+- 数据库：MySQL `wangxiuning_db`，字符集 `utf8mb4`，凭据仅存 `backend/.env`。
