@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 | 大连旅游后台管理</title>
+  <!--
+    姓名：王秀宁 | 学号：24001010629 |
+    时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <link rel="stylesheet" href="../css/wang_main.css">
+  <link rel="stylesheet" href="./css/wang_admin.css">
+</head>
+<body class="wang_admin_page">
+  <div class="wang_admin_layout">
+    <aside class="wang_admin_sidebar" id="wang_admin_sidebar"></aside>
+    <div class="wang_admin_main">
+      <header class="wang_admin_topbar" id="wang_admin_topbar"></header>
+      <main class="wang_admin_content">
+        <div class="wang_admin_page_head">
+          <div>
+            <h2 class="wang_admin_page_title">数据总览</h2>
+            <p class="wang_admin_page_desc">景点、用户与行程的实时统计，数据来自后台统计接口。</p>
+          </div>
+          <button type="button" class="wang_admin_btn" id="wang_admin_refresh">
+            <span data-wang-icon="clock"></span>
+            <span>刷新数据</span>
+          </button>
+        </div>
+
+        <section class="wang_admin_stat_grid" aria-label="核心统计">
+          <article class="wang_admin_stat_card wang_admin_stat_card_blue">
+            <span class="wang_admin_stat_icon" data-wang-icon="location"></span>
+            <div class="wang_admin_stat_info">
+              <div class="wang_admin_stat_value" id="wang_admin_stat_attractions">—</div>
+              <div class="wang_admin_stat_label">景点总数</div>
+            </div>
+          </article>
+          <article class="wang_admin_stat_card wang_admin_stat_card_green">
+            <span class="wang_admin_stat_icon" data-wang-icon="user"></span>
+            <div class="wang_admin_stat_info">
+              <div class="wang_admin_stat_value" id="wang_admin_stat_users">—</div>
+              <div class="wang_admin_stat_label">注册用户</div>
+            </div>
+          </article>
+          <article class="wang_admin_stat_card wang_admin_stat_card_orange">
+            <span class="wang_admin_stat_icon" data-wang-icon="calendar"></span>
+            <div class="wang_admin_stat_info">
+              <div class="wang_admin_stat_value" id="wang_admin_stat_trips">—</div>
+              <div class="wang_admin_stat_label">行程数量</div>
+            </div>
+          </article>
+          <article class="wang_admin_stat_card wang_admin_stat_card_purple">
+            <span class="wang_admin_stat_icon" data-wang-icon="list"></span>
+            <div class="wang_admin_stat_info">
+              <div class="wang_admin_stat_value" id="wang_admin_stat_categories">—</div>
+              <div class="wang_admin_stat_label">景点分类</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="wang_admin_chart_grid">
+          <article class="wang_admin_chart_card">
+            <div class="wang_admin_chart_head">
+              <h3 class="wang_admin_chart_title">各分类景点数量</h3>
+              <span class="wang_admin_chart_hint">单位：个</span>
+            </div>
+            <div class="wang_admin_chart_box" id="wang_admin_chart_category"></div>
+          </article>
+          <article class="wang_admin_chart_card">
+            <div class="wang_admin_chart_head">
+              <h3 class="wang_admin_chart_title">近 7 天行程数量</h3>
+              <span class="wang_admin_chart_hint">单位：条</span>
+            </div>
+            <div class="wang_admin_chart_box" id="wang_admin_chart_trips"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="wang_admin_mask" id="wang_admin_mask"></div>
+
+  <script src="../fonts/wang_icons.js"></script>
+  <script src="../js/wang_common.js"></script>
+  <script src="./js/wang_admin_common.js"></script>
+  <script src="../js/echarts.min.js"></script>
+  <script src="./js/wang_admin_dashboard.js"></script>
+</body>
+</html>

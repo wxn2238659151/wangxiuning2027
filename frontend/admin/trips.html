@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>行程管理 | 大连旅游后台管理</title>
+  <!--
+    姓名：王秀宁 | 学号：24001010629 |
+    时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <link rel="stylesheet" href="../css/wang_main.css">
+  <link rel="stylesheet" href="./css/wang_admin.css">
+</head>
+<body class="wang_admin_page">
+  <div class="wang_admin_layout">
+    <aside class="wang_admin_sidebar" id="wang_admin_sidebar"></aside>
+    <div class="wang_admin_main">
+      <header class="wang_admin_topbar" id="wang_admin_topbar"></header>
+      <main class="wang_admin_content">
+        <div class="wang_admin_page_head">
+          <div>
+            <h2 class="wang_admin_page_title">行程管理</h2>
+            <p class="wang_admin_page_desc">查看用户生成的行程，展开可查看逐项时间轴，支持删除。</p>
+          </div>
+        </div>
+
+        <div class="wang_admin_toolbar">
+          <div class="wang_admin_search">
+            <span data-wang-icon="search"></span>
+            <input type="text" class="wang_admin_search_input" id="wang_admin_trip_search"
+              placeholder="搜索行程标题或所属用户名" autocomplete="off">
+          </div>
+          <button type="button" class="wang_admin_btn" id="wang_admin_trip_search_btn">
+            <span data-wang-icon="search"></span>
+            <span>搜索</span>
+          </button>
+        </div>
+
+        <div class="wang_admin_panel">
+          <div class="wang_admin_table_wrap">
+            <table class="wang_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>所属用户</th>
+                  <th>行程标题</th>
+                  <th>天数</th>
+                  <th>来源</th>
+                  <th>条目数</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="wang_admin_trip_tbody">
+                <tr><td colspan="8" class="wang_admin_loading">数据加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="wang_admin_trip_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="wang_admin_mask" id="wang_admin_mask"></div>
+
+  <script src="../fonts/wang_icons.js"></script>
+  <script src="../js/wang_common.js"></script>
+  <script src="./js/wang_admin_common.js"></script>
+  <script src="./js/wang_admin_trips.js"></script>
+</body>
+</html>

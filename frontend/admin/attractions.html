@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景点管理 | 大连旅游后台管理</title>
+  <!--
+    姓名：王秀宁 | 学号：24001010629 |
+    时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <link rel="stylesheet" href="../css/wang_main.css">
+  <link rel="stylesheet" href="./css/wang_admin.css">
+</head>
+<body class="wang_admin_page">
+  <div class="wang_admin_layout">
+    <aside class="wang_admin_sidebar" id="wang_admin_sidebar"></aside>
+    <div class="wang_admin_main">
+      <header class="wang_admin_topbar" id="wang_admin_topbar"></header>
+      <main class="wang_admin_content">
+        <div class="wang_admin_page_head">
+          <div>
+            <h2 class="wang_admin_page_title">景点管理</h2>
+            <p class="wang_admin_page_desc">维护大连景点信息，支持名称 / 分类搜索、分页与增删改。</p>
+          </div>
+        </div>
+
+        <div class="wang_admin_toolbar">
+          <div class="wang_admin_search">
+            <span data-wang-icon="search"></span>
+            <input type="text" class="wang_admin_search_input" id="wang_admin_attr_search"
+              placeholder="搜索景点名称或分类" autocomplete="off">
+          </div>
+          <button type="button" class="wang_admin_btn" id="wang_admin_attr_search_btn">
+            <span data-wang-icon="search"></span>
+            <span>搜索</span>
+          </button>
+          <span class="wang_admin_toolbar_spacer"></span>
+          <button type="button" class="wang_admin_btn wang_admin_btn_primary" id="wang_admin_attr_add">
+            <span data-wang-icon="plus"></span>
+            <span>新增景点</span>
+          </button>
+        </div>
+
+        <div class="wang_admin_panel">
+          <div class="wang_admin_table_wrap">
+            <table class="wang_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>封面</th>
+                  <th>名称</th>
+                  <th>分类</th>
+                  <th>评分</th>
+                  <th>浏览量</th>
+                  <th>票价</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="wang_admin_attr_tbody">
+                <tr><td colspan="8" class="wang_admin_loading">数据加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="wang_admin_attr_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="wang_admin_mask" id="wang_admin_mask"></div>
+
+  <div class="wang_admin_modal" id="wang_admin_attr_modal" role="dialog" aria-modal="true"
+    aria-labelledby="wang_admin_attr_modal_title">
+    <div class="wang_admin_modal_dialog">
+      <div class="wang_admin_modal_head">
+        <h3 class="wang_admin_modal_title" id="wang_admin_attr_modal_title">新增景点</h3>
+        <button type="button" class="wang_admin_modal_close" data-wang-modal-close aria-label="关闭">
+          <span data-wang-icon="plus"></span>
+        </button>
+      </div>
+      <div class="wang_admin_modal_body">
+        <div class="wang_admin_form_error" id="wang_admin_attr_error"></div>
+        <form id="wang_admin_attr_form" novalidate>
+          <input type="hidden" id="wang_admin_attr_id">
+          <div class="wang_admin_form_grid">
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label wang_admin_label_required" for="wang_admin_attr_name">名称</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_name" maxlength="80"
+                placeholder="如：星海广场">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label wang_admin_label_required" for="wang_admin_attr_category">分类</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_category" list="wang_admin_attr_category_list"
+                maxlength="30" placeholder="如：海滨">
+              <datalist id="wang_admin_attr_category_list">
+                <option value="海滨"></option>
+                <option value="亲子"></option>
+                <option value="历史"></option>
+                <option value="海岛"></option>
+                <option value="乐园"></option>
+              </datalist>
+            </div>
+            <div class="wang_admin_form_item wang_admin_form_item_full">
+              <label class="wang_admin_label wang_admin_label_required" for="wang_admin_attr_summary">摘要</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_summary" maxlength="255"
+                placeholder="一句话介绍该景点">
+            </div>
+            <div class="wang_admin_form_item wang_admin_form_item_full">
+              <label class="wang_admin_label wang_admin_label_required" for="wang_admin_attr_description">详情</label>
+              <textarea class="wang_admin_control" id="wang_admin_attr_description"
+                placeholder="详细介绍该景点的特色、游玩方式等"></textarea>
+            </div>
+            <div class="wang_admin_form_item wang_admin_form_item_full">
+              <label class="wang_admin_label wang_admin_label_required" for="wang_admin_attr_cover">封面图</label>
+              <div class="wang_admin_cover_row">
+                <select class="wang_admin_control" id="wang_admin_attr_cover_select">
+                  <option value="">选择本地图片…</option>
+                  <option value="/images/wang_dalian_xinghai_square.jpg">wang_dalian_xinghai_square.jpg</option>
+                  <option value="/images/wang_dalian_laohutan.jpg">wang_dalian_laohutan.jpg</option>
+                  <option value="/images/wang_dalian_binhai_road.jpg">wang_dalian_binhai_road.jpg</option>
+                  <option value="/images/wang_dalian_jinshitan.jpg">wang_dalian_jinshitan.jpg</option>
+                  <option value="/images/wang_dalian_shengya.jpg">wang_dalian_shengya.jpg</option>
+                  <option value="/images/wang_dalian_forest_zoo.jpg">wang_dalian_forest_zoo.jpg</option>
+                  <option value="/images/wang_dalian_donggang.jpg">wang_dalian_donggang.jpg</option>
+                  <option value="/images/wang_dalian_lvshun.jpg">wang_dalian_lvshun.jpg</option>
+                  <option value="/images/wang_dalian_bangchui_island.jpg">wang_dalian_bangchui_island.jpg</option>
+                  <option value="/images/wang_dalian_discovery_kingdom.jpg">wang_dalian_discovery_kingdom.jpg</option>
+                </select>
+                <input type="text" class="wang_admin_control" id="wang_admin_attr_cover"
+                  placeholder="也可手动填写图片路径，如 /images/wang_dalian_xinghai_square.jpg">
+              </div>
+              <p class="wang_admin_form_hint">选择下拉项会自动填充路径，也可手动修改。</p>
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_tags">标签</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_tags"
+                placeholder="逗号分隔，如：海滨,免费,摄影">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_address">地址</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_address" maxlength="150"
+                placeholder="如：大连市沙河口区中山路572号">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_price">票价</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_price" maxlength="50"
+                placeholder="如：220元/人 或 免费">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_open">开放时间</label>
+              <input type="text" class="wang_admin_control" id="wang_admin_attr_open" maxlength="100"
+                placeholder="如：08:00-17:00">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_rating">评分</label>
+              <input type="number" class="wang_admin_control" id="wang_admin_attr_rating" min="0" max="5" step="0.1"
+                placeholder="0 - 5">
+            </div>
+            <div class="wang_admin_form_item">
+              <label class="wang_admin_label" for="wang_admin_attr_views">浏览量</label>
+              <input type="number" class="wang_admin_control" id="wang_admin_attr_views" min="0" step="1"
+                placeholder="0">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="wang_admin_modal_foot">
+        <button type="button" class="wang_admin_btn" data-wang-modal-close>取消</button>
+        <button type="button" class="wang_admin_btn wang_admin_btn_primary" id="wang_admin_attr_submit">
+          <span data-wang-icon="ticket"></span>
+          <span>保存</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../fonts/wang_icons.js"></script>
+  <script src="../js/wang_common.js"></script>
+  <script src="./js/wang_admin_common.js"></script>
+  <script src="./js/wang_admin_attractions.js"></script>
+</body>
+</html>

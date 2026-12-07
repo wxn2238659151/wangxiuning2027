@@ -1,0 +1,1154 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 大连旅游后台管理端 —— 统一样式
+ * 桌面优先：左侧固定侧边栏；768px 以下折叠为顶部导航 + 抽屉侧边栏。
+ * 仅使用原生 CSS，不依赖任何 UI 框架与外部资源。
+ */
+
+/* ==================== 1. 基础布局 ==================== */
+.wang_admin_page {
+  min-height: 100vh;
+  background: #eef2f5;
+}
+
+.wang_admin_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==================== 2. 侧边栏 ==================== */
+.wang_admin_sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  padding: 20px 14px 16px;
+  color: rgba(255, 255, 255, 0.82);
+  background: linear-gradient(180deg, #0e4a63 0%, #0a3a4e 100%);
+  box-shadow: 6px 0 24px rgba(14, 74, 99, 0.18);
+  transition: transform 0.28s ease;
+}
+
+.wang_admin_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 18px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wang_admin_brand_logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1a7f9e, #ff7a45);
+  border-radius: 12px;
+}
+
+.wang_admin_brand_logo .wang_icon {
+  width: 22px;
+  height: 22px;
+}
+
+.wang_admin_brand_text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wang_admin_brand_title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.wang_admin_brand_sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.wang_admin_nav {
+  flex: 1 1 auto;
+  margin-top: 10px;
+  overflow-y: auto;
+}
+
+.wang_admin_nav_label {
+  padding: 0 10px;
+  margin: 12px 0 6px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.42);
+  text-transform: uppercase;
+}
+
+.wang_admin_nav_item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.wang_admin_nav_item:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.wang_admin_nav_item:active {
+  transform: scale(0.98);
+}
+
+.wang_admin_nav_item .wang_icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.wang_admin_nav_active,
+.wang_admin_nav_active:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(26, 127, 158, 0.95), rgba(26, 127, 158, 0.55));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.wang_admin_sidebar_footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.wang_admin_sidebar_user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+}
+
+.wang_admin_sidebar_user .wang_icon {
+  width: 18px;
+  height: 18px;
+}
+
+.wang_admin_sidebar_user_name {
+  overflow: hidden;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wang_admin_sidebar_logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wang_admin_sidebar_logout:hover {
+  color: #ffffff;
+  background: rgba(217, 83, 79, 0.7);
+}
+
+.wang_admin_sidebar_logout .wang_icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==================== 3. 主区域与顶栏 ==================== */
+.wang_admin_main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 240px;
+}
+
+.wang_admin_topbar {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #e2e8ec;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.wang_admin_toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: #16323f;
+  border-radius: 9px;
+  transition: background 0.2s ease;
+}
+
+.wang_admin_toggle:hover {
+  background: rgba(14, 74, 99, 0.08);
+}
+
+.wang_admin_toggle .wang_icon {
+  width: 22px;
+  height: 22px;
+}
+
+.wang_admin_topbar_title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #16323f;
+  letter-spacing: 0.4px;
+}
+
+.wang_admin_topbar_user {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: #6b8490;
+}
+
+.wang_admin_topbar_user .wang_icon {
+  width: 18px;
+  height: 18px;
+  color: #1a7f9e;
+}
+
+.wang_admin_content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1400px;
+  padding: 22px 24px 40px;
+}
+
+.wang_admin_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  display: none;
+  background: rgba(10, 35, 46, 0.45);
+}
+
+.wang_admin_mask_show {
+  display: block;
+}
+
+/* ==================== 4. 页面标题与工具栏 ==================== */
+.wang_admin_page_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.wang_admin_page_title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #16323f;
+}
+
+.wang_admin_page_desc {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6b8490;
+}
+
+.wang_admin_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(14, 74, 99, 0.05);
+}
+
+.wang_admin_search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  max-width: 380px;
+}
+
+.wang_admin_search .wang_icon {
+  position: absolute;
+  left: 12px;
+  width: 17px;
+  height: 17px;
+  color: #9ab0ba;
+  pointer-events: none;
+}
+
+.wang_admin_search_input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 38px;
+  font-size: 13px;
+  color: #16323f;
+  background: #f5f8fa;
+  border: 1px solid #e2e8ec;
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.wang_admin_search_input:focus {
+  background: #ffffff;
+  border-color: #1a7f9e;
+  box-shadow: 0 0 0 3px rgba(26, 127, 158, 0.12);
+}
+
+.wang_admin_toolbar_spacer {
+  flex: 1 1 auto;
+}
+
+/* ==================== 5. 按钮 ==================== */
+.wang_admin_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #16323f;
+  white-space: nowrap;
+  background: #ffffff;
+  border: 1px solid #dbe4e9;
+  border-radius: 10px;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease,
+    color 0.2s ease, opacity 0.2s ease;
+}
+
+.wang_admin_btn:hover {
+  background: #f3f7f9;
+}
+
+.wang_admin_btn:active {
+  transform: scale(0.97);
+}
+
+.wang_admin_btn .wang_icon {
+  width: 17px;
+  height: 17px;
+}
+
+.wang_admin_btn_primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1a7f9e, #0e4a63);
+  border-color: transparent;
+  box-shadow: 0 5px 14px rgba(26, 127, 158, 0.26);
+}
+
+.wang_admin_btn_primary:hover {
+  background: linear-gradient(135deg, #1c8bad, #10536f);
+}
+
+.wang_admin_btn_danger {
+  color: #d9534f;
+  background: #ffffff;
+  border-color: rgba(217, 83, 79, 0.34);
+}
+
+.wang_admin_btn_danger:hover {
+  color: #ffffff;
+  background: #d9534f;
+}
+
+.wang_admin_btn_sm {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.wang_admin_btn_sm .wang_icon {
+  width: 14px;
+  height: 14px;
+}
+
+.wang_admin_btn:disabled,
+.wang_admin_btn_disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.wang_admin_btn_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ==================== 6. 统计卡片 ==================== */
+.wang_admin_stat_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.wang_admin_stat_card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e6ecf0;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(14, 74, 99, 0.06);
+}
+
+.wang_admin_stat_card::after {
+  content: "";
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  width: 86px;
+  height: 86px;
+  background: currentColor;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+
+.wang_admin_stat_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+}
+
+.wang_admin_stat_icon .wang_icon {
+  width: 24px;
+  height: 24px;
+}
+
+.wang_admin_stat_card_blue {
+  color: #1a7f9e;
+}
+
+.wang_admin_stat_card_blue .wang_admin_stat_icon {
+  background: rgba(26, 127, 158, 0.12);
+}
+
+.wang_admin_stat_card_green {
+  color: #2f9e73;
+}
+
+.wang_admin_stat_card_green .wang_admin_stat_icon {
+  background: rgba(47, 158, 115, 0.12);
+}
+
+.wang_admin_stat_card_orange {
+  color: #ff7a45;
+}
+
+.wang_admin_stat_card_orange .wang_admin_stat_icon {
+  background: rgba(255, 122, 69, 0.14);
+}
+
+.wang_admin_stat_card_purple {
+  color: #7c5cff;
+}
+
+.wang_admin_stat_card_purple .wang_admin_stat_icon {
+  background: rgba(124, 92, 255, 0.12);
+}
+
+.wang_admin_stat_info {
+  min-width: 0;
+}
+
+.wang_admin_stat_value {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #16323f;
+}
+
+.wang_admin_stat_label {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #6b8490;
+}
+
+/* ==================== 7. 图表 ==================== */
+.wang_admin_chart_grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.wang_admin_chart_card {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e6ecf0;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(14, 74, 99, 0.06);
+}
+
+.wang_admin_chart_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.wang_admin_chart_title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #16323f;
+}
+
+.wang_admin_chart_hint {
+  font-size: 11px;
+  color: #9ab0ba;
+}
+
+.wang_admin_chart_box {
+  width: 100%;
+  height: 320px;
+}
+
+/* ==================== 8. 卡片与表格 ==================== */
+.wang_admin_panel {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e6ecf0;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(14, 74, 99, 0.06);
+}
+
+.wang_admin_table_wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.wang_admin_table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wang_admin_table th {
+  padding: 12px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b8490;
+  text-align: left;
+  white-space: nowrap;
+  background: #f6f9fb;
+  border-bottom: 1px solid #e6ecf0;
+}
+
+.wang_admin_table td {
+  padding: 11px 14px;
+  color: #16323f;
+  vertical-align: middle;
+  border-bottom: 1px solid #eef3f6;
+}
+
+.wang_admin_table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.wang_admin_table tbody tr:hover {
+  background: #f8fbfc;
+}
+
+.wang_admin_table_thumb {
+  width: 64px;
+  height: 44px;
+  object-fit: cover;
+  background: #e7edf0;
+  border-radius: 8px;
+}
+
+.wang_admin_cell_strong {
+  font-weight: 600;
+}
+
+.wang_admin_cell_muted {
+  color: #6b8490;
+}
+
+.wang_admin_cell_nowrap {
+  white-space: nowrap;
+}
+
+.wang_admin_cell_title {
+  max-width: 260px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wang_admin_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 220px;
+}
+
+.wang_admin_tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #1a7f9e;
+  white-space: nowrap;
+  background: rgba(26, 127, 158, 0.09);
+  border: 1px solid rgba(26, 127, 158, 0.16);
+  border-radius: 999px;
+}
+
+.wang_admin_role {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  border-radius: 999px;
+}
+
+.wang_admin_role_admin {
+  color: #ff7a45;
+  background: rgba(255, 122, 69, 0.12);
+  border: 1px solid rgba(255, 122, 69, 0.24);
+}
+
+.wang_admin_role_user {
+  color: #1a7f9e;
+  background: rgba(26, 127, 158, 0.09);
+  border: 1px solid rgba(26, 127, 158, 0.18);
+}
+
+.wang_admin_source {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: #2f9e73;
+  background: rgba(47, 158, 115, 0.10);
+  border: 1px solid rgba(47, 158, 115, 0.2);
+  border-radius: 999px;
+}
+
+.wang_admin_disable_hint {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 11px;
+  color: #b0bec5;
+}
+
+.wang_admin_empty {
+  padding: 56px 20px;
+  color: #8ba0aa;
+  text-align: center;
+}
+
+.wang_admin_loading {
+  padding: 48px 20px;
+  font-size: 13px;
+  color: #8ba0aa;
+  text-align: center;
+}
+
+.wang_admin_loading::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  border: 2px solid #d5e2e8;
+  border-top-color: #1a7f9e;
+  border-radius: 50%;
+  animation: wangAdminSpin 0.8s linear infinite;
+}
+
+@keyframes wangAdminSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================== 9. 分页 ==================== */
+.wang_admin_pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border-top: 1px solid #eef3f6;
+}
+
+.wang_admin_pager_info {
+  font-size: 12px;
+  color: #6b8490;
+}
+
+.wang_admin_pager_btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.wang_admin_pager_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 9px;
+  font-size: 12px;
+  color: #16323f;
+  background: #ffffff;
+  border: 1px solid #dbe4e9;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.wang_admin_pager_btn:hover {
+  background: #f3f7f9;
+  border-color: #b9d1dc;
+}
+
+.wang_admin_pager_btn_active,
+.wang_admin_pager_btn_active:hover {
+  color: #ffffff;
+  background: #1a7f9e;
+  border-color: #1a7f9e;
+}
+
+.wang_admin_pager_btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==================== 10. 弹层 ==================== */
+.wang_admin_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 35, 46, 0.5);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.wang_admin_modal_show {
+  display: flex;
+}
+
+.wang_admin_modal_dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(10, 35, 46, 0.3);
+  animation: wangAdminModalIn 0.24s ease-out;
+}
+
+.wang_admin_modal_dialog_sm {
+  max-width: 480px;
+}
+
+@keyframes wangAdminModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wang_admin_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eef3f6;
+}
+
+.wang_admin_modal_title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #16323f;
+}
+
+.wang_admin_modal_close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #6b8490;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.wang_admin_modal_close:hover {
+  color: #d9534f;
+  background: rgba(217, 83, 79, 0.08);
+}
+
+.wang_admin_modal_close .wang_icon {
+  width: 18px;
+  height: 18px;
+  transform: rotate(45deg);
+}
+
+.wang_admin_modal_body {
+  flex: 1 1 auto;
+  padding: 18px 20px;
+  overflow-y: auto;
+}
+
+.wang_admin_modal_foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #f9fbfc;
+  border-top: 1px solid #eef3f6;
+}
+
+/* ==================== 11. 表单 ==================== */
+.wang_admin_form_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.wang_admin_form_item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.wang_admin_form_item_full {
+  grid-column: 1 / -1;
+}
+
+.wang_admin_label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4c6570;
+}
+
+.wang_admin_label_required::after {
+  content: " *";
+  color: #d9534f;
+}
+
+.wang_admin_control {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #16323f;
+  background: #ffffff;
+  border: 1px solid #dbe4e9;
+  border-radius: 9px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_admin_control:focus {
+  border-color: #1a7f9e;
+  box-shadow: 0 0 0 3px rgba(26, 127, 158, 0.12);
+}
+
+textarea.wang_admin_control {
+  min-height: 88px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+select.wang_admin_control {
+  cursor: pointer;
+}
+
+.wang_admin_control_invalid {
+  border-color: #d9534f;
+  box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.12);
+}
+
+.wang_admin_form_error {
+  display: none;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #b23b37;
+  background: rgba(217, 83, 79, 0.08);
+  border: 1px solid rgba(217, 83, 79, 0.2);
+  border-radius: 9px;
+}
+
+.wang_admin_form_error_show {
+  display: block;
+}
+
+.wang_admin_form_hint {
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #9ab0ba;
+}
+
+.wang_admin_cover_row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ==================== 12. 行程时间轴 ==================== */
+.wang_admin_trip_detail_row td {
+  padding: 0 14px 12px;
+  background: #f8fbfc;
+}
+
+.wang_admin_timeline {
+  padding: 12px 6px 4px 10px;
+  border-left: 2px solid rgba(26, 127, 158, 0.24);
+}
+
+.wang_admin_timeline_item {
+  position: relative;
+  padding: 0 0 14px 18px;
+}
+
+.wang_admin_timeline_item:last-child {
+  padding-bottom: 0;
+}
+
+.wang_admin_timeline_item::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -7px;
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border: 2px solid #1a7f9e;
+  border-radius: 50%;
+}
+
+.wang_admin_timeline_time {
+  display: inline-block;
+  padding: 0 8px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #1a7f9e;
+  background: rgba(26, 127, 158, 0.1);
+  border-radius: 999px;
+}
+
+.wang_admin_timeline_name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #16323f;
+}
+
+.wang_admin_timeline_activity {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #4c6570;
+}
+
+.wang_admin_timeline_tip {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #9a7a3c;
+}
+
+.wang_admin_items_empty {
+  padding: 10px 0;
+  font-size: 12px;
+  color: #9ab0ba;
+}
+
+/* ==================== 13. 响应式 ==================== */
+@media (max-width: 1100px) {
+  .wang_admin_stat_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wang_admin_chart_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .wang_admin_sidebar {
+    transform: translateX(-100%);
+  }
+
+  .wang_admin_sidebar_open {
+    transform: translateX(0);
+  }
+
+  .wang_admin_main {
+    margin-left: 0;
+  }
+
+  .wang_admin_topbar {
+    height: 54px;
+    padding: 0 12px;
+  }
+
+  .wang_admin_toggle {
+    display: flex;
+  }
+
+  .wang_admin_topbar_title {
+    font-size: 15px;
+  }
+
+  .wang_admin_content {
+    padding: 14px 12px 32px;
+  }
+
+  .wang_admin_stat_grid {
+    gap: 10px;
+  }
+
+  .wang_admin_stat_card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .wang_admin_stat_icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wang_admin_stat_icon .wang_icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .wang_admin_stat_value {
+    font-size: 21px;
+  }
+
+  .wang_admin_page_title {
+    font-size: 18px;
+  }
+
+  .wang_admin_toolbar {
+    padding: 12px;
+  }
+
+  .wang_admin_search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+
+  .wang_admin_toolbar_spacer {
+    display: none;
+  }
+
+  .wang_admin_chart_box {
+    height: 260px;
+  }
+
+  .wang_admin_modal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .wang_admin_modal_dialog {
+    max-width: none;
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .wang_admin_form_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wang_admin_pager {
+    justify-content: center;
+  }
+
+  .wang_admin_cover_row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .wang_admin_stat_grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

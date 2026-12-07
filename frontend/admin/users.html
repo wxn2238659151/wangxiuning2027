@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 | 大连旅游后台管理</title>
+  <!--
+    姓名：王秀宁 | 学号：24001010629 |
+    时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <link rel="stylesheet" href="../css/wang_main.css">
+  <link rel="stylesheet" href="./css/wang_admin.css">
+</head>
+<body class="wang_admin_page">
+  <div class="wang_admin_layout">
+    <aside class="wang_admin_sidebar" id="wang_admin_sidebar"></aside>
+    <div class="wang_admin_main">
+      <header class="wang_admin_topbar" id="wang_admin_topbar"></header>
+      <main class="wang_admin_content">
+        <div class="wang_admin_page_head">
+          <div>
+            <h2 class="wang_admin_page_title">用户管理</h2>
+            <p class="wang_admin_page_desc">查看注册用户，编辑昵称、角色与偏好标签；管理员账号不可删除。</p>
+          </div>
+        </div>
+
+        <div class="wang_admin_toolbar">
+          <div class="wang_admin_search">
+            <span data-wang-icon="search"></span>
+            <input type="text" class="wang_admin_search_input" id="wang_admin_user_search"
+              placeholder="搜索用户名或昵称" autocomplete="off">
+          </div>
+          <button type="button" class="wang_admin_btn" id="wang_admin_user_search_btn">
+            <span data-wang-icon="search"></span>
+            <span>搜索</span>
+          </button>
+        </div>
+
+        <div class="wang_admin_panel">
+          <div class="wang_admin_table_wrap">
+            <table class="wang_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户名</th>
+                  <th>昵称</th>
+                  <th>角色</th>
+                  <th>偏好标签</th>
+                  <th>注册时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="wang_admin_user_tbody">
+                <tr><td colspan="7" class="wang_admin_loading">数据加载中…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="wang_admin_user_pager"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="wang_admin_mask" id="wang_admin_mask"></div>
+
+  <div class="wang_admin_modal" id="wang_admin_user_modal" role="dialog" aria-modal="true"
+    aria-labelledby="wang_admin_user_modal_title">
+    <div class="wang_admin_modal_dialog wang_admin_modal_dialog_sm">
+      <div class="wang_admin_modal_head">
+        <h3 class="wang_admin_modal_title" id="wang_admin_user_modal_title">编辑用户</h3>
+        <button type="button" class="wang_admin_modal_close" data-wang-modal-close aria-label="关闭">
+          <span data-wang-icon="plus"></span>
+        </button>
+      </div>
+      <div class="wang_admin_modal_body">
+        <div class="wang_admin_form_error" id="wang_admin_user_error"></div>
+        <form id="wang_admin_user_form" novalidate>
+          <input type="hidden" id="wang_admin_user_id">
+          <div class="wang_admin_form_item">
+            <label class="wang_admin_label" for="wang_admin_user_username">用户名</label>
+            <input type="text" class="wang_admin_control" id="wang_admin_user_username" disabled>
+          </div>
+          <div class="wang_admin_form_item">
+            <label class="wang_admin_label wang_admin_label_required" for="wang_admin_user_nickname">昵称</label>
+            <input type="text" class="wang_admin_control" id="wang_admin_user_nickname" maxlength="50"
+              placeholder="请输入昵称">
+          </div>
+          <div class="wang_admin_form_item">
+            <label class="wang_admin_label" for="wang_admin_user_role">角色</label>
+            <select class="wang_admin_control" id="wang_admin_user_role">
+              <option value="user">普通用户（user）</option>
+              <option value="admin">管理员（admin）</option>
+            </select>
+          </div>
+          <div class="wang_admin_form_item">
+            <label class="wang_admin_label" for="wang_admin_user_preferences">偏好标签</label>
+            <input type="text" class="wang_admin_control" id="wang_admin_user_preferences"
+              placeholder="格式：标签:权重，多个用逗号分隔">
+            <p class="wang_admin_form_hint">示例：海滨:3,摄影:2；只填标签时权重默认为 1。</p>
+          </div>
+        </form>
+      </div>
+      <div class="wang_admin_modal_foot">
+        <button type="button" class="wang_admin_btn" data-wang-modal-close>取消</button>
+        <button type="button" class="wang_admin_btn wang_admin_btn_primary" id="wang_admin_user_submit">
+          <span data-wang-icon="ticket"></span>
+          <span>保存</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../fonts/wang_icons.js"></script>
+  <script src="../js/wang_common.js"></script>
+  <script src="./js/wang_admin_common.js"></script>
+  <script src="./js/wang_admin_users.js"></script>
+</body>
+</html>
