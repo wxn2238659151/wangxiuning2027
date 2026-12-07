@@ -137,24 +137,8 @@
 
   /* ==================== 2. 鉴权 ==================== */
 
-  function wang_guard(wang_file) {
-    var wang_target = '/admin/' + (wang_file || wang_currentFile());
-    var wang_token = wang_window.WangApp.wang_getToken();
-    var wang_user = wang_window.WangApp.wang_getUser();
-
-    if (!wang_token) {
-      wang_window.location.replace('../login.html?redirect=' + wang_target);
-      return false;
-    }
-
-    if (!wang_user || wang_user.role !== 'admin') {
-      wang_window.WangApp.wang_toast('无管理权限', 'error');
-      wang_window.setTimeout(function () {
-        wang_window.location.replace('../index.html');
-      }, 900);
-      return false;
-    }
-
+  function wang_guard() {
+    // 后台免登录：无需管理员账号，可直接进入管理端
     return true;
   }
 

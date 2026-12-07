@@ -57,6 +57,7 @@
   };
 
   var wang_aiResultData = null;
+  var wang_tripView = false;
 
   /* ==================== 2. 本地存储工具 ==================== */
 
@@ -117,7 +118,13 @@
       wang_dom.guestCard.classList.remove('wang_hidden');
       wang_dom.profileCard.classList.add('wang_hidden');
       wang_dom.logout.classList.add('wang_hidden');
-      wang_dom.tripSection.classList.add('wang_hidden');
+      // 行程视图（profile.html#trip）下即便是未登录也要展示行程区，给出登录引导；
+      // 普通「我的」页面则保持隐藏，避免空白区块
+      if (!wang_tripView) {
+        wang_dom.tripSection.classList.add('wang_hidden');
+      } else {
+        wang_dom.tripSection.classList.remove('wang_hidden');
+      }
       wang_dom.aiHint.textContent = '登录后即可使用 AI 行程规划，并把结果保存到云端。';
       wang_dom.prefStatus.textContent = '仅保存在本地';
       return;
@@ -846,10 +853,46 @@
     }, 500);
   });
 
+  function wang_isTripHash() {
+    return wang_window.location.hash.replace(/^#/, '') === 'trip';
+  }
+
+  /* 根据 #trip 哈希切换「行程页面」视图：隐藏偏好/行程篮/AI 规划，
+     仅展示已保存行程，标题改为「行程」，并高亮底部导航的行程项 */
+  function wang_applyTripView(wang_on) {
+    wang_tripView = wang_on;
+    wang_document.body.classList.toggle('wang_trip_view', wang_on);
+
+    var wang_title = wang_document.querySelector('.wang_header_title');
+    if (wang_title) {
+      wang_title.textContent = wang_on ? '行程' : '我的';
+    }
+
+    if (wang_on) {
+      // 始终展示行程区并加载数据：未登录时 wang_loadTrips 会给出登录引导
+      wang_dom.tripSection.classList.remove('wang_hidden');
+      wang_loadTrips();
+      wang_window.setTimeout(function () {
+        try {
+          wang_dom.tripSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (wang_err) {
+          wang_dom.tripSection.scrollIntoView();
+        }
+      }, 60);
+    } else {
+      // 退出行程视图：按当前登录态恢复各区块显隐
+      var wang_user = wang_app.wang_getUser();
+      wang_renderUser(wang_app.wang_isLogin() ? wang_normalizeUser(wang_user || {}) : null);
+    }
+
+    wang_app.wang_initBottomNav(wang_on ? 'trip' : 'profile');
+  }
+
   function wang_init() {
     var wang_user = wang_app.wang_getUser();
     var wang_isLogin = wang_app.wang_isLogin();
 
+    wang_tripView = wang_isTripHash();
     wang_renderUser(wang_isLogin ? wang_normalizeUser(wang_user || {}) : null);
 
     if (wang_isLogin) {
@@ -862,8 +905,13 @@
     wang_updateProfileHint();
     wang_setupAdminCard();
 
-    wang_app.wang_initBottomNav('profile');
+    wang_applyTripView(wang_tripView);
     wang_app.wang_initBackTop();
+
+    // 同页内点击底部导航「行程/我的」切换哈希时无需刷新即可切换视图
+    wang_window.addEventListener('hashchange', function () {
+      wang_applyTripView(wang_isTripHash());
+    });
   }
 
   if (wang_document.readyState === 'loading') {

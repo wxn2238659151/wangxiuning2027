@@ -18,12 +18,9 @@ const {
   wangAdminGetTrips,
   wangAdminDeleteTrip
 } = require('../controllers/wang_adminController');
-const { wangAdmin } = require('../middleware/wang_auth');
-
 const wang_router = wang_express.Router();
 
-// 所有后台接口均需管理员权限
-wang_router.use(wangAdmin);
+// 后台免登录：无需管理员账号，可直接访问全部后台接口
 
 // 数据概览
 wang_router.get('/stat/overview', wangGetOverview);

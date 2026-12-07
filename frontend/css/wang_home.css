@@ -491,3 +491,18 @@
 @media (max-width: 340px) {
   .wang_home_hot_grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* 桌面端：热门景点栅格跟随屏宽扩展，铺满后不再是两张超宽卡片 */
+@media (min-width: 768px) {
+  .wang_home_hot_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wang_home_hot_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}

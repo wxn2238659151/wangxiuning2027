@@ -443,6 +443,29 @@
   min-height: 44px;
 }
 
+/* 桌面端：图集与底部操作栏跟随容器铺满整屏 */
+@media (min-width: 481px) {
+  .wang_detail_actionbar {
+    max-width: none;
+    left: 0;
+    transform: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .wang_detail_gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wang_detail_gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
 /* ==================== 9. 响应式 ==================== */
 @media (min-width: 414px) {
   .wang_detail_name { font-size: 24px; }

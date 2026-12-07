@@ -763,3 +763,70 @@ textarea.wang_input {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==================== 21. 桌面端全屏适配 ==================== */
+/* 视口宽于 480px（电脑 / 平板横屏）时内容铺满整屏，不再是居中窄柱 */
+@media (min-width: 481px) {
+  body {
+    background: var(--wang_color_sand);
+  }
+  #wang_app,
+  .wang_app {
+    max-width: none;
+    width: 100%;
+    box-shadow: none;
+  }
+  .wang_bottom_nav {
+    max-width: none;
+    left: 0;
+    transform: none;
+  }
+  .wang_back_top {
+    right: 20px;
+  }
+  .wang_toast {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+  .wang_main {
+    padding: 20px 24px calc(var(--wang_nav_h) + 40px);
+  }
+  .wang_header {
+    padding: 0 20px;
+  }
+  .wang_header_title {
+    font-size: 19px;
+  }
+  .wang_card_title {
+    font-size: 16px;
+  }
+  .wang_section_title {
+    font-size: 18px;
+  }
+  .wang_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .wang_bottom_nav_item {
+    font-size: 13px;
+  }
+  .wang_bottom_nav_item .wang_icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wang_main {
+    padding: 24px 28px calc(var(--wang_nav_h) + 44px);
+  }
+  .wang_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
