@@ -11,7 +11,7 @@
   - 目录结构：`frontend/` 下建 `css/`、`js/`、`fonts/`、`images/` 子目录；
     `fonts/` 存放 iconfont 图标文件（如果有）
 - 后端：`backend/` 目录，Node.js + Express，RESTful + MVC 风格，
-  所有接口以 `/api/` 为前缀，端口固定为 629（学号后 3 位），
+  所有接口以 `/api/` 为前缀，端口固定为 9629，
   并以 `express.static` 托管 `frontend/` 目录
   后端支持所有跨域访问。
 - 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`
@@ -64,7 +64,7 @@
   4. `search.html` 搜索
   5. `login.html` 登录
   6. `register.html` 注册
-  7. `profile.html` 我的（含管理端首页入口 `http://localhost:629/admin/index.html`）
+  7. `profile.html` 我的（含管理端首页入口 `http://localhost:9629/admin/index.html`）
   8. `about.html` 关于大连
 - 后台管理页面（`frontend/admin/`）：
   1. `index.html` 仪表盘
@@ -73,5 +73,5 @@
   4. `trips.html` 行程管理
 - 所有图片、图标、字体、脚本、样式必须本地化，**禁止引用任何 CDN 外链**（ECharts 使用本地文件）。
 - 照片统一放在 `frontend/images/`，图标统一放在 `frontend/fonts/`。
-- 所有接口以 `/api/` 为前缀，端口固定 `629`，后端用 `express.static` 托管 `frontend/`。
+- 所有接口以 `/api/` 为前缀，端口固定 `9629`，后端用 `express.static` 托管 `frontend/`。
 - 数据库：MySQL `wangxiuning_db`，字符集 `utf8mb4`，凭据仅存 `backend/.env`。

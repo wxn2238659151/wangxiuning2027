@@ -85,7 +85,7 @@
 ## GET /api/articles
 
 - 接口路径：`/api/articles`
-- 完整链接：`http://localhost:629/api/articles`
+- 完整链接：`http://localhost:9629/api/articles`
 - HTTP 方法：`GET`
 - 请求参数：无
 - 响应格式（成功）：

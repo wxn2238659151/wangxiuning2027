@@ -20,7 +20,7 @@
 | 层级 | 技术 |
 | --- | --- |
 | 前端 | 原生 HTML / CSS / JavaScript（移动端，viewport + 最大宽度 480px 居中） |
-| 后端 | Node.js + Express（RESTful + MVC，端口 629，`express.static` 托管前端） |
+| 后端 | Node.js + Express（RESTful + MVC，端口 9629，`express.static` 托管前端） |
 | 数据库 | MySQL `wangxiuning_db`，字符集 utf8mb4 |
 | 大模型 | 硅基流动 DeepSeek-V4-Flash（后端代理，密钥仅存 `backend/.env`） |
 
@@ -29,7 +29,7 @@
 ```
 24001010629-王秀宁/
 ├── backend/                     # 后端（Node.js + Express）
-│   ├── server.js                # Express 入口，端口 629
+│   ├── server.js                # Express 入口，端口 9629
 │   ├── config/                  # 数据库连接等配置
 │   ├── controllers/             # MVC 控制器
 │   ├── models/                  # 数据访问层
@@ -88,15 +88,15 @@ npm install
 npm start
 
 # 3. 浏览器访问（建议切换为手机视口）
-http://localhost:629
+http://localhost:9629
 ```
 
-- 前台入口：`http://localhost:629/index.html`
-- 后台入口：`http://localhost:629/admin/index.html`（「我的」页面中也可点击进入）
+- 前台入口：`http://localhost:9629/index.html`
+- 后台入口：`http://localhost:9629/admin/index.html`（「我的」页面中也可点击进入）
 
 ## 接口说明
 
-- 所有接口统一前缀 `/api/`，端口固定 `629`。
+- 所有接口统一前缀 `/api/`，端口固定 `9629`。
 - 统一响应格式：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 表示成功，非 0 表示失败。
 - 示例：`GET /api/attractions/list?page=1&size=10&category=海滨`、`GET /api/attractions/detail?id=1`、`GET /api/attractions/search?kw=海`。
 

@@ -19,7 +19,7 @@ const wang_aiRoutes = require('./routes/wang_aiRoutes');
 const wang_adminRoutes = require('./routes/wang_adminRoutes');
 
 const app = express();
-const PORT = parseInt(process.env.PORT, 10) || 629;
+const PORT = parseInt(process.env.PORT, 10) || 9629;
 
 // ==================== 中间件 ====================
 app.use(cors());                          // 允许所有跨域
