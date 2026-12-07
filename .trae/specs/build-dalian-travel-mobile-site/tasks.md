@@ -37,11 +37,11 @@
   - [x] SubTask 7.2: 新建 `frontend/js/wang_common.js`（请求封装、token 读写、登录态、Toast、返回顶部）
   - [x] SubTask 7.3: 生成/整理本地景点图片到 `frontend/images/`，本地 SVG 图标到 `frontend/fonts/`，确认无 CDN
 
-- [ ] Task 8: 前台核心页面（首页 / 列表 / 详情 / 搜索）
-  - [ ] SubTask 8.1: 首页 `index.html`：轮播图、分类 tab、猜你喜欢、页脚
-  - [ ] SubTask 8.2: 列表页 `list.html`：分类筛选、卡片列表、分页
-  - [ ] SubTask 8.3: 详情页 `detail.html`：URL 传参 id、详情渲染、相似景点、加入行程
-  - [ ] SubTask 8.4: 搜索页 `search.html`：关键词搜索、搜索历史
+- [x] Task 8: 前台核心页面（首页 / 列表 / 详情 / 搜索）
+  - [x] SubTask 8.1: 首页 `index.html`：轮播图、分类 tab、猜你喜欢、页脚
+  - [x] SubTask 8.2: 列表页 `list.html`：分类筛选、卡片列表、分页
+  - [x] SubTask 8.3: 详情页 `detail.html`：URL 传参 id、详情渲染、相似景点、加入行程
+  - [x] SubTask 8.4: 搜索页 `search.html`：关键词搜索、搜索历史
 
 - [x] Task 9: 前台用户页面（登录 / 注册 / 我的 / 关于）
   - [x] SubTask 9.1: 登录页与注册页，正则校验、密码强度、提交接口
@@ -54,16 +54,16 @@
   - [x] SubTask 10.3: `admin/users.html`、`admin/trips.html` 管理页
   - [x] SubTask 10.4: 后台登录态校验，未登录跳转登录页
 
-- [ ] Task 11: 推荐算法、交互与动画
-  - [ ] SubTask 11.1: 实现 `frontend/js/wang_recommend.js` 加权 Jaccard 推荐
-  - [ ] SubTask 11.2: 实现轮播、tab、搜索过滤、滚动监听、localStorage 收藏/行程篮、表单校验 ≥6 个 JS 效果
-  - [ ] SubTask 11.3: 实现 transition、animation、Canvas 海浪/粒子 ≥3 处动画
+- [x] Task 11: 推荐算法、交互与动画
+  - [x] SubTask 11.1: 实现 `frontend/js/wang_recommend.js` 加权 Jaccard 推荐
+  - [x] SubTask 11.2: 实现轮播、tab、搜索过滤、滚动监听、localStorage 收藏/行程篮、表单校验 ≥6 个 JS 效果
+  - [x] SubTask 11.3: 实现 transition、animation、Canvas 海浪/粒子 ≥3 处动画
 
-- [ ] Task 12: 联调、记录与验证
-  - [ ] SubTask 12.1: 启动后端，逐个验证接口并追加 `wang_interface.md`
-  - [ ] SubTask 12.2: 浏览器验证移动端 8 页、后台 4 页、AI 行程、管理端入口
-  - [ ] SubTask 12.3: 检查无 CDN、文件头注释、`wang_` 命名、控制台日志
-  - [ ] SubTask 12.4: 按功能粒度执行 Git 提交
+- [x] Task 12: 联调、记录与验证
+  - [x] SubTask 12.1: 启动后端，逐个验证接口并追加 `wang_interface.md`
+  - [x] SubTask 12.2: 浏览器验证移动端 8 页、后台 4 页、AI 行程、管理端入口
+  - [x] SubTask 12.3: 检查无 CDN、文件头注释、`wang_` 命名、控制台日志
+  - [x] SubTask 12.4: 按功能粒度执行 Git 提交
 
 # Task Dependencies
 - Task 2 依赖 Task 1
