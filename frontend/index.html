@@ -1,121 +1,144 @@
 <!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>王秀宁 · 项目导航</title>
-  <link rel="stylesheet" href="css/wang_index.css">
+  <meta name="theme-color" content="#1a7f9e">
+  <meta name="description" content="大连旅游景点介绍网页：星海广场、滨海路、金石滩、老虎滩等浪漫滨城景点推荐。">
+  <title>大连 · 浪漫滨城海岸旅行</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_home.css">
 </head>
 <body>
-  <!-- ==================== Canvas 粒子背景 ==================== -->
-  <canvas id="wang_canvas_bg"></canvas>
-
-  <!-- ==================== 顶部标识 ==================== -->
-  <header class="wang_header">
-    <div class="wang_brand">
-      <span class="wang_brand_logo">W</span>
-      <div class="wang_brand_text">
-        <div class="wang_brand_name">王秀宁</div>
-        <div class="wang_brand_id">24001010629</div>
-      </div>
-    </div>
-    <div class="wang_datetime" id="wang_datetime">--:--:--</div>
-  </header>
-
-  <!-- ==================== 主体信息 ==================== -->
-  <main class="wang_main">
-    <section class="wang_hero">
-      <div class="wang_hero_badge">
-        <span class="wang_hero_badge_dot"></span>
-        <span id="wang_status_text">后端服务检测中...</span>
-      </div>
-      <h1 class="wang_hero_title">
-        高校科研成果<span class="wang_hero_highlight">展示与管理</span>平台
-      </h1>
-      <div class="wang_hero_meta">
-        <div class="wang_meta_item">
-          <span class="wang_meta_label">项目类别</span>
-          <span class="wang_meta_value wang_tag_mo">模仿</span>
-        </div>
-        <div class="wang_meta_item">
-          <span class="wang_meta_label">技术栈</span>
-          <span class="wang_meta_value wang_tag_tech">Express · MySQL · 原生 JS</span>
-        </div>
-        <div class="wang_meta_item">
-          <span class="wang_meta_label">开发端口</span>
-          <span class="wang_meta_value wang_tag_port">:629</span>
+  <div class="wang_app" id="wang_app">
+    <!-- ==================== 页头 ==================== -->
+    <header class="wang_header wang_home_header">
+      <div class="wang_home_brand">
+        <span class="wang_home_brand_mark">大</span>
+        <div class="wang_home_brand_text">
+          <h1 class="wang_home_brand_name">大连</h1>
+          <p class="wang_home_brand_sub">浪漫滨城 · 海岸旅行</p>
         </div>
       </div>
-    </section>
+      <a class="wang_header_action wang_home_search" href="search.html" aria-label="搜索景点">
+        <span data-wang-icon="search"></span>
+      </a>
+    </header>
 
-    <!-- ==================== 页面导航卡片 ==================== -->
-    <section class="wang_nav_section">
-      <h2 class="wang_section_title">
-        <span class="wang_section_title_bar"></span>
-        页面导航
-      </h2>
-      <div class="wang_nav_grid" id="wang_nav_grid">
-        <!-- 首页（当前页） -->
-        <a href="index.html" class="wang_nav_card wang_nav_active">
-          <div class="wang_nav_icon">🏠</div>
-          <div class="wang_nav_body">
-            <div class="wang_nav_name">首页 · 导航中心</div>
-            <div class="wang_nav_desc">项目总览与所有功能页面入口</div>
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main wang_home_main">
+      <!-- 轮播 + Canvas 海浪 -->
+      <section class="wang_home_hero" aria-label="精选景点轮播">
+        <div class="wang_banner wang_home_banner" id="wang_home_banner">
+          <a class="wang_banner_slide wang_banner_slide_active" href="detail.html?id=1">
+            <img class="wang_home_banner_img" src="images/wang_dalian_xinghai_square.jpg" alt="星海广场海景">
+            <span class="wang_home_banner_mask"></span>
+            <span class="wang_home_banner_caption">
+              <strong class="wang_home_banner_title">星海广场</strong>
+              <span class="wang_home_banner_desc">亚洲最大城市广场，海鸥与夜色喷泉</span>
+            </span>
+          </a>
+          <a class="wang_banner_slide" href="detail.html?id=3">
+            <img class="wang_home_banner_img" src="images/wang_dalian_binhai_road.jpg" alt="滨海路海景公路">
+            <span class="wang_home_banner_mask"></span>
+            <span class="wang_home_banner_caption">
+              <strong class="wang_home_banner_title">滨海路</strong>
+              <span class="wang_home_banner_desc">依山傍海的最美公路，徒步与骑行胜地</span>
+            </span>
+          </a>
+          <a class="wang_banner_slide" href="detail.html?id=4">
+            <img class="wang_home_banner_img" src="images/wang_dalian_jinshitan.jpg" alt="金石滩海岸">
+            <span class="wang_home_banner_mask"></span>
+            <span class="wang_home_banner_caption">
+              <strong class="wang_home_banner_title">金石滩</strong>
+              <span class="wang_home_banner_desc">海蚀地貌与黄金海岸，地质奇观之旅</span>
+            </span>
+          </a>
+          <a class="wang_banner_slide" href="detail.html?id=7">
+            <img class="wang_home_banner_img" src="images/wang_dalian_donggang.jpg" alt="东港威尼斯水城夜景">
+            <span class="wang_home_banner_mask"></span>
+            <span class="wang_home_banner_caption">
+              <strong class="wang_home_banner_title">东港水城</strong>
+              <span class="wang_home_banner_desc">欧式运河与贡多拉，夜色里的异国情调</span>
+            </span>
+          </a>
+          <div class="wang_banner_dots wang_home_dots" id="wang_home_dots" role="tablist" aria-label="轮播指示点">
+            <button class="wang_banner_dot wang_banner_dot_active" type="button" data-wang-slide="0" aria-label="第 1 张"></button>
+            <button class="wang_banner_dot" type="button" data-wang-slide="1" aria-label="第 2 张"></button>
+            <button class="wang_banner_dot" type="button" data-wang-slide="2" aria-label="第 3 张"></button>
+            <button class="wang_banner_dot" type="button" data-wang-slide="3" aria-label="第 4 张"></button>
           </div>
-          <span class="wang_nav_arrow">→</span>
-        </a>
-
-        <!-- 未来页面占位（可按需替换） -->
-        <div class="wang_nav_card wang_nav_placeholder">
-          <div class="wang_nav_icon">📋</div>
-          <div class="wang_nav_body">
-            <div class="wang_nav_name">成果列表</div>
-            <div class="wang_nav_desc">展示所有科研成果（待开发）</div>
-          </div>
-          <span class="wang_nav_lock">🔒</span>
         </div>
+        <canvas class="wang_home_wave" id="wang_home_wave" aria-hidden="true"></canvas>
+      </section>
 
-        <div class="wang_nav_card wang_nav_placeholder">
-          <div class="wang_nav_icon">📊</div>
-          <div class="wang_nav_body">
-            <div class="wang_nav_name">数据可视化</div>
-            <div class="wang_nav_desc">ECharts 多维分析图表（待开发）</div>
-          </div>
-          <span class="wang_nav_lock">🔒</span>
+      <!-- 热门景点 -->
+      <section class="wang_section wang_home_hot" aria-label="热门景点">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">热门景点</h2>
+          <a class="wang_more" href="list.html">查看全部 <span data-wang-icon="arrow"></span></a>
         </div>
-
-        <div class="wang_nav_card wang_nav_placeholder">
-          <div class="wang_nav_icon">👤</div>
-          <div class="wang_nav_body">
-            <div class="wang_nav_name">个人中心</div>
-            <div class="wang_nav_desc">个人信息与成果管理（待开发）</div>
-          </div>
-          <span class="wang_nav_lock">🔒</span>
+        <div class="wang_home_tabs" id="wang_home_tabs" role="tablist" aria-label="景点分类">
+          <button class="wang_tag wang_tag_active" type="button" role="tab" aria-selected="true" data-wang-category="全部">全部</button>
+          <button class="wang_tag" type="button" role="tab" aria-selected="false" data-wang-category="海滨">海滨</button>
+          <button class="wang_tag" type="button" role="tab" aria-selected="false" data-wang-category="亲子">亲子</button>
+          <button class="wang_tag" type="button" role="tab" aria-selected="false" data-wang-category="历史">历史</button>
+          <button class="wang_tag" type="button" role="tab" aria-selected="false" data-wang-category="海岛">海岛</button>
+          <button class="wang_tag" type="button" role="tab" aria-selected="false" data-wang-category="乐园">乐园</button>
         </div>
-      </div>
-    </section>
+        <div class="wang_home_hot_grid" id="wang_home_hot_list" aria-live="polite"></div>
+      </section>
 
-    <!-- ==================== API 调试快捷 ==================== -->
-    <section class="wang_api_section">
-      <h2 class="wang_section_title">
-        <span class="wang_section_title_bar"></span>
-        后端 API 快速检测
-      </h2>
-      <div class="wang_api_row">
-        <button class="wang_api_btn" onclick="wangTest('/api/health')">GET /api/health</button>
-        <button class="wang_api_btn" onclick="wangTest('/api/db-test')">GET /api/db-test</button>
-      </div>
-      <pre class="wang_api_resp" id="wang_api_resp">等待请求...</pre>
-    </section>
-  </main>
+      <!-- 猜你喜欢 -->
+      <section class="wang_section wang_home_reco_section" aria-label="猜你喜欢">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">猜你喜欢</h2>
+          <span class="wang_home_reco_tip" id="wang_home_reco_tip">为你精选</span>
+        </div>
+        <div class="wang_home_reco" id="wang_home_reco" aria-live="polite"></div>
+      </section>
+    </main>
 
-  <!-- ==================== 页脚 ==================== -->
-  <footer class="wang_footer">
-    <span>© 2026 王秀宁 · 学号 24001010629</span>
-    <span class="wang_footer_divider">|</span>
-    <span>Node.js + Express + MySQL</span>
-  </footer>
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer wang_home_footer">
+      <p class="wang_home_footer_title">大连旅游 · 浪漫滨城</p>
+      <p>沿着海岸线，发现山海之间的浪漫与烟火</p>
+      <nav class="wang_home_footer_links" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="list.html">景点</a>
+        <a href="search.html">搜索</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <p class="wang_home_footer_copy">© 2026 王秀宁 · 24001010629</p>
+    </footer>
 
-  <script src="js/wang_index.js"></script>
+    <!-- ==================== 底部导航 ==================== -->
+    <nav class="wang_bottom_nav" aria-label="主导航">
+      <a class="wang_bottom_nav_item" href="index.html" data-wang-nav="home">
+        <span data-wang-icon="home"></span><span>首页</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="list.html" data-wang-nav="list">
+        <span data-wang-icon="list"></span><span>景点</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="search.html" data-wang-nav="search">
+        <span data-wang-icon="search"></span><span>搜索</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="profile.html#trip" data-wang-nav="trip">
+        <span data-wang-icon="calendar"></span><span>行程</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="profile.html" data-wang-nav="profile">
+        <span data-wang-icon="user"></span><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_recommend.js"></script>
+  <script src="js/wang_home.js"></script>
 </body>
 </html>

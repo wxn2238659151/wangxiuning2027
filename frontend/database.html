@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王秀宁 · 数据库连接</title>
+  <link rel="stylesheet" href="css/wang_database.css">
+</head>
+<body>
+  <!-- ==================== 顶部标识 ==================== -->
+  <header class="wang_header">
+    <a class="wang_brand" href="index.html">
+      <span class="wang_brand_logo">W</span>
+      <div class="wang_brand_text">
+        <div class="wang_brand_name">王秀宁</div>
+        <div class="wang_brand_id">24001010629</div>
+      </div>
+    </a>
+    <div class="wang_datetime" id="wang_datetime">--:--:--</div>
+  </header>
+
+  <main class="wang_main">
+    <section class="wang_card">
+      <div class="wang_card_head">
+        <h1 class="wang_card_title">
+          <span class="wang_card_title_bar"></span>
+          MySQL 数据库连接
+        </h1>
+        <p class="wang_card_desc">输入数据库用户名与密码，点击「连接数据库」测试与 MySQL 的连接状态。</p>
+      </div>
+
+      <form class="wang_form" id="wang_db_form" autocomplete="off">
+        <div class="wang_field">
+          <label class="wang_label" for="wang_db_user">用户名</label>
+          <input class="wang_input" type="text" id="wang_db_user" placeholder="请输入数据库用户名">
+        </div>
+
+        <div class="wang_field">
+          <label class="wang_label" for="wang_db_password">密码</label>
+          <div class="wang_input_group">
+            <input class="wang_input" type="password" id="wang_db_password" placeholder="请输入数据库密码">
+            <button class="wang_eye_btn" type="button" id="wang_toggle_pwd">显示</button>
+          </div>
+        </div>
+
+        <div class="wang_field">
+          <label class="wang_label">连接地址</label>
+          <input class="wang_input" type="text" id="wang_db_host" readonly>
+        </div>
+
+        <button class="wang_submit" type="submit" id="wang_connect_btn">
+          <span class="wang_submit_spinner" id="wang_submit_spinner"></span>
+          <span id="wang_submit_text">连接数据库</span>
+        </button>
+      </form>
+
+      <!-- ==================== 结果提示 ==================== -->
+      <div class="wang_alert wang_alert_idle" id="wang_alert">
+        <span class="wang_alert_icon" id="wang_alert_icon">•</span>
+        <span class="wang_alert_text" id="wang_alert_text">尚未发起连接请求</span>
+      </div>
+
+      <!-- ==================== 连接详情 ==================== -->
+      <div class="wang_detail">
+        <h2 class="wang_detail_title">连接详情</h2>
+        <dl class="wang_detail_list" id="wang_detail_list">
+          <div class="wang_detail_empty">暂无数据</div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wang_footer">
+    <span>© 2026 王秀宁 · 学号 24001010629</span>
+    <span class="wang_footer_divider">|</span>
+    <span>Node.js + Express + MySQL</span>
+  </footer>
+
+  <script src="js/wang_database.js"></script>
+</body>
+</html>

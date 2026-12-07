@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-11-30 | 大模型：Kimi-K3.1-Pro
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王秀宁 · 科研成果图文列表</title>
+  <link rel="stylesheet" href="css/wang_articles.css">
+</head>
+<body>
+  <header class="wang_header">
+    <a class="wang_brand" href="index.html" aria-label="返回项目首页">
+      <span class="wang_brand_logo">W</span>
+      <span class="wang_brand_text">
+        <span class="wang_brand_name">王秀宁</span>
+        <span class="wang_brand_id">24001010629</span>
+      </span>
+    </a>
+    <a class="wang_back_link" href="index.html">返回首页 <span>→</span></a>
+  </header>
+
+  <main class="wang_main">
+    <section class="wang_hero">
+      <p class="wang_eyebrow">RESEARCH GALLERY</p>
+      <h1 class="wang_hero_title">科研成果<span class="wang_hero_highlight">图文列表</span></h1>
+      <p class="wang_hero_desc">聚焦人工智能、新能源、智慧城市等研究方向，数据由 Node.js 后端接口实时提供。</p>
+    </section>
+
+    <section class="wang_api_panel" aria-labelledby="wang_api_title">
+      <div class="wang_api_top">
+        <div>
+          <p class="wang_panel_kicker">BACKEND API</p>
+          <h2 class="wang_panel_title" id="wang_api_title">后端数据接口</h2>
+        </div>
+        <button class="wang_refresh_btn" id="wang_refresh_btn" type="button">刷新数据</button>
+      </div>
+      <div class="wang_api_address">
+        <span class="wang_method">GET</span>
+        <a class="wang_api_link" id="wang_api_link" href="/api/articles" target="_blank" rel="noopener noreferrer">/api/articles</a>
+      </div>
+      <p class="wang_api_tip">点击接口地址可在新窗口查看原始数据，下方同步展示接口响应与图文列表。</p>
+      <div class="wang_status wang_status_loading" id="wang_status" role="status">
+        <span class="wang_status_dot"></span>
+        <span id="wang_status_text">正在加载图文数据...</span>
+      </div>
+    </section>
+
+    <section class="wang_list_section" aria-labelledby="wang_list_title">
+      <div class="wang_section_head">
+        <div>
+          <p class="wang_panel_kicker">LATEST RESEARCH</p>
+          <h2 class="wang_section_title" id="wang_list_title">最新研究成果</h2>
+        </div>
+        <span class="wang_total" id="wang_total">等待加载</span>
+      </div>
+      <div class="wang_article_grid" id="wang_article_grid" aria-busy="true"></div>
+    </section>
+
+    <section class="wang_json_section" aria-labelledby="wang_json_title">
+      <div class="wang_section_head">
+        <div>
+          <p class="wang_panel_kicker">RESPONSE DATA</p>
+          <h2 class="wang_section_title" id="wang_json_title">接口返回数据</h2>
+        </div>
+        <span class="wang_json_badge">JSON</span>
+      </div>
+      <pre class="wang_json_data" id="wang_json_data">正在请求后端接口...</pre>
+    </section>
+  </main>
+
+  <footer class="wang_footer">
+    <span>© 2026 王秀宁 · 学号 24001010629</span>
+    <span class="wang_footer_divider">|</span>
+    <span>Node.js + Express + MySQL</span>
+  </footer>
+
+  <script src="js/wang_articles.js"></script>
+</body>
+</html>

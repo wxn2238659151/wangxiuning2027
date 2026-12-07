@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a7f9e">
+  <meta name="description" content="搜索大连旅游景点：星海广场、滨海路、老虎滩、金石滩等热门景点。">
+  <title>搜索景点 · 大连旅游</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_list.css">
+  <link rel="stylesheet" href="css/wang_search.css">
+</head>
+<body>
+  <div class="wang_app" id="wang_app">
+    <!-- ==================== 页头 ==================== -->
+    <header class="wang_header">
+      <a class="wang_header_back" href="index.html" aria-label="返回首页">
+        <span data-wang-icon="back"></span>
+      </a>
+      <h1 class="wang_header_title">搜索景点</h1>
+      <a class="wang_header_action" href="list.html" aria-label="浏览全部景点">
+        <span data-wang-icon="list"></span>
+      </a>
+    </header>
+
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main wang_search_main">
+      <form class="wang_search_bar" id="wang_search_form" role="search" autocomplete="off">
+        <span class="wang_search_icon" aria-hidden="true" data-wang-icon="search"></span>
+        <input class="wang_search_input" id="wang_search_input" type="search" name="kw"
+          placeholder="搜索景点、标签，如 星海广场" aria-label="搜索关键词">
+        <button class="wang_btn wang_btn_primary wang_search_submit" type="submit">搜索</button>
+      </form>
+
+      <section class="wang_section wang_search_panel" id="wang_search_hot_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">热门搜索</h2>
+        </div>
+        <div class="wang_search_words" id="wang_search_hot"></div>
+      </section>
+
+      <section class="wang_section wang_search_panel" id="wang_search_history_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title">搜索历史</h2>
+          <button class="wang_search_clear" type="button" id="wang_search_clear">
+            <span data-wang-icon="trash"></span>清空
+          </button>
+        </div>
+        <div class="wang_search_words" id="wang_search_history"></div>
+      </section>
+
+      <section class="wang_section wang_search_result_section wang_search_hidden" id="wang_search_result_section">
+        <div class="wang_section_head">
+          <h2 class="wang_section_title" id="wang_search_result_title">搜索结果</h2>
+          <span class="wang_search_count" id="wang_search_count"></span>
+        </div>
+        <div class="wang_search_results" id="wang_search_results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer wang_search_footer">
+      <nav class="wang_search_footer_links" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="list.html">景点列表</a>
+        <a href="search.html">搜索</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <p>© 2026 王秀宁 · 24001010629 · 大连旅游</p>
+    </footer>
+
+    <!-- ==================== 底部导航 ==================== -->
+    <nav class="wang_bottom_nav" aria-label="主导航">
+      <a class="wang_bottom_nav_item" href="index.html" data-wang-nav="home">
+        <span data-wang-icon="home"></span><span>首页</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="list.html" data-wang-nav="list">
+        <span data-wang-icon="list"></span><span>景点</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="search.html" data-wang-nav="search">
+        <span data-wang-icon="search"></span><span>搜索</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="profile.html#trip" data-wang-nav="trip">
+        <span data-wang-icon="calendar"></span><span>行程</span>
+      </a>
+      <a class="wang_bottom_nav_item" href="profile.html" data-wang-nav="profile">
+        <span data-wang-icon="user"></span><span>我的</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_search.js"></script>
+</body>
+</html>

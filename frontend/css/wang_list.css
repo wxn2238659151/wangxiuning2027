@@ -1,0 +1,292 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 大连旅游移动端 —— 景点列表页样式
+ * 吸顶分类筛选、景点卡片、骨架屏、加载更多
+ */
+
+/* ==================== 1. 页头 ==================== */
+.wang_header_action {
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.wang_header_action .wang_icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ==================== 2. 吸顶分类筛选 ==================== */
+.wang_list_filters {
+  position: sticky;
+  top: var(--wang_header_h);
+  z-index: 90;
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  overflow-x: auto;
+  background: var(--wang_color_sand);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  transition: box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.wang_list_filters::-webkit-scrollbar {
+  display: none;
+}
+
+.wang_list_filters_stuck {
+  background: rgba(246, 242, 234, 0.97);
+  box-shadow: 0 6px 14px rgba(14, 74, 99, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wang_list_filters .wang_tag {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 4px 15px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--wang_color_muted);
+  background: var(--wang_color_white);
+  border-color: var(--wang_color_line);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.wang_list_filters .wang_tag:active {
+  transform: scale(0.95);
+}
+
+.wang_list_filters .wang_tag.wang_tag_active {
+  color: var(--wang_color_white);
+  background: linear-gradient(135deg, var(--wang_color_ocean), var(--wang_color_deep));
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(26, 127, 158, 0.26);
+}
+
+/* ==================== 3. 列表头 ==================== */
+.wang_list_main {
+  padding-top: 4px;
+}
+
+.wang_list_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+}
+
+.wang_list_count {
+  font-weight: 600;
+  color: var(--wang_color_deep);
+}
+
+.wang_list_sort {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  color: var(--wang_color_ocean);
+  background: rgba(26, 127, 158, 0.09);
+  border-radius: 999px;
+}
+
+/* ==================== 4. 景点卡片 ==================== */
+.wang_list_items {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.wang_list_card {
+  display: block;
+  animation: wangListCardIn 0.38s ease backwards;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_list_card:active {
+  transform: scale(0.988);
+}
+
+@keyframes wangListCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wang_list_card_cover_wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.wang_list_card_cat {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--wang_color_white);
+  background: rgba(9, 40, 54, 0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.wang_list_card .wang_card_body {
+  padding: 12px 14px 13px;
+}
+
+.wang_list_card .wang_card_title {
+  font-size: 16px;
+}
+
+.wang_list_card .wang_card_desc {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.wang_list_card_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.wang_list_card_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding-top: 9px;
+  font-size: 11px;
+  color: var(--wang_color_muted);
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_list_card_views {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wang_list_card_views .wang_icon {
+  width: 13px;
+  height: 13px;
+}
+
+.wang_list_card_price {
+  max-width: 46%;
+  margin-left: auto;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wang_color_coral);
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 5. 骨架屏 ==================== */
+.wang_list_skeleton {
+  overflow: hidden;
+  background: var(--wang_color_white);
+  border-radius: var(--wang_radius);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_list_skeleton .wang_skeleton_line {
+  margin: 11px 14px;
+}
+
+.wang_list_skel_line_long {
+  width: 56%;
+}
+
+.wang_list_skel_line_short {
+  width: 32%;
+}
+
+/* ==================== 6. 加载更多 / 空态 ==================== */
+.wang_list_more_wrap {
+  margin: 16px 0 4px;
+}
+
+.wang_list_more_wrap_hidden {
+  display: none;
+}
+
+.wang_list_loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 0;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+}
+
+.wang_list_spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(26, 127, 158, 0.25);
+  border-top-color: var(--wang_color_ocean);
+  border-radius: 50%;
+  animation: wangListSpin 0.8s linear infinite;
+}
+
+@keyframes wangListSpin {
+  to { transform: rotate(360deg); }
+}
+
+.wang_list_end {
+  padding: 10px 0 2px;
+  font-size: 11px;
+  color: #9aa9b1;
+  text-align: center;
+}
+
+/* ==================== 7. 页脚 ==================== */
+.wang_list_footer {
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_list_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 5px;
+}
+
+.wang_list_footer_links a {
+  font-size: 12px;
+  color: var(--wang_color_ocean);
+}
+
+/* ==================== 8. 响应式 ==================== */
+@media (min-width: 375px) {
+  .wang_list_filters {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (min-width: 480px) {
+  .wang_list_filters {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

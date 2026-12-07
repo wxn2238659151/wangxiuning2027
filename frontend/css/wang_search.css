@@ -1,0 +1,194 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 大连旅游移动端 —— 搜索页样式
+ * 搜索框、热门词、搜索历史、结果列表
+ */
+
+/* ==================== 1. 搜索框 ==================== */
+.wang_search_main {
+  padding-top: 10px;
+}
+
+.wang_search_bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  padding: 5px 5px 5px 12px;
+  background: var(--wang_color_white);
+  border: 1px solid var(--wang_color_line);
+  border-radius: 999px;
+  box-shadow: var(--wang_shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_search_bar:focus-within {
+  border-color: var(--wang_color_ocean);
+  box-shadow: 0 0 0 3px rgba(26, 127, 158, 0.12), var(--wang_shadow);
+}
+
+.wang_search_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: var(--wang_color_ocean);
+}
+
+.wang_search_icon .wang_icon {
+  width: 19px;
+  height: 19px;
+}
+
+.wang_search_input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  font-size: 14px;
+  color: var(--wang_color_text);
+  background: transparent;
+}
+
+.wang_search_input::placeholder {
+  font-size: 13px;
+  color: #a9b8bf;
+}
+
+.wang_search_input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.wang_search_submit {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+/* ==================== 2. 热门词与历史 ==================== */
+.wang_search_panel {
+  margin-bottom: 16px;
+}
+
+.wang_search_words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wang_search_words .wang_tag {
+  min-height: 30px;
+  padding: 4px 13px;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+  background: var(--wang_color_white);
+  border-color: var(--wang_color_line);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.wang_search_words .wang_tag:active {
+  color: var(--wang_color_white);
+  background: var(--wang_color_ocean);
+  border-color: var(--wang_color_ocean);
+  transform: scale(0.96);
+}
+
+.wang_search_words .wang_tag.wang_search_word_hot {
+  color: var(--wang_color_ocean);
+  background: rgba(26, 127, 158, 0.08);
+  border-color: rgba(26, 127, 158, 0.18);
+}
+
+.wang_search_clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 3px 4px;
+  font-size: 11.5px;
+  color: var(--wang_color_muted);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.wang_search_clear .wang_icon {
+  width: 14px;
+  height: 14px;
+}
+
+.wang_search_clear:active {
+  color: var(--wang_color_danger);
+}
+
+.wang_search_clear:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.wang_search_history_empty {
+  font-size: 12px;
+  color: #9aa9b1;
+}
+
+/* ==================== 3. 结果 ==================== */
+.wang_search_hidden {
+  display: none;
+}
+
+.wang_search_result_section {
+  margin-top: 4px;
+}
+
+.wang_search_count {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--wang_color_muted);
+}
+
+.wang_search_results {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.wang_search_prompt {
+  padding: 26px 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--wang_color_muted);
+  text-align: center;
+}
+
+.wang_search_highlight {
+  color: var(--wang_color_ocean);
+  font-weight: 600;
+}
+
+/* ==================== 4. 页脚 ==================== */
+.wang_search_footer {
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_search_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 5px;
+}
+
+.wang_search_footer_links a {
+  font-size: 12px;
+  color: var(--wang_color_ocean);
+}
+
+/* ==================== 5. 响应式 ==================== */
+@media (min-width: 414px) {
+  .wang_search_input {
+    font-size: 14.5px;
+  }
+}

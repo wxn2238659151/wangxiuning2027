@@ -1,0 +1,293 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 数据库连接页样式：深色渐变 + 毛玻璃卡片
+ */
+
+/* ========== 基础重置 ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+    #0a0e1a;
+  color: #e6ecf5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 顶部 Header ========== */
+.wang_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  backdrop-filter: blur(12px);
+  background: rgba(10, 14, 26, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.wang_brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+.wang_brand_logo {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 20px;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+.wang_brand_text { line-height: 1.2; }
+.wang_brand_name { font-size: 16px; font-weight: 600; }
+.wang_brand_id { font-size: 12px; color: #8892a8; letter-spacing: 1px; }
+.wang_datetime {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 13px;
+  color: #8892a8;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ========== 主体 ========== */
+.wang_main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+}
+
+/* ========== 卡片 ========== */
+.wang_card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.wang_card_title {
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.wang_card_title_bar {
+  width: 4px; height: 22px;
+  background: linear-gradient(180deg, #6366f1, #ec4899);
+  border-radius: 2px;
+}
+.wang_card_desc {
+  font-size: 13px;
+  color: #8892a8;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+/* ========== 表单 ========== */
+.wang_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.wang_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wang_label {
+  font-size: 13px;
+  color: #a8b2c7;
+  font-weight: 600;
+}
+.wang_input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #e6ecf5;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.wang_input::placeholder { color: #555e72; }
+.wang_input:focus {
+  border-color: rgba(99, 102, 241, 0.7);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.wang_input[readonly] {
+  color: #8892a8;
+  background: rgba(0, 0, 0, 0.2);
+}
+.wang_input_group {
+  display: flex;
+  gap: 10px;
+}
+.wang_eye_btn {
+  flex-shrink: 0;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #a8b2c7;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.wang_eye_btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+/* ========== 提交按钮 ========== */
+.wang_submit {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+}
+.wang_submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+}
+.wang_submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.wang_submit_spinner {
+  display: none;
+  width: 15px; height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: wangSpin 0.8s linear infinite;
+}
+.wang_submit:disabled .wang_submit_spinner { display: inline-block; }
+@keyframes wangSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ========== 结果提示 ========== */
+.wang_alert {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+  transition: all 0.25s;
+}
+.wang_alert_icon {
+  width: 22px; height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+.wang_alert_idle {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #8892a8;
+}
+.wang_alert_idle .wang_alert_icon { background: rgba(255, 255, 255, 0.08); }
+.wang_alert_success {
+  background: rgba(74, 222, 128, 0.1);
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #4ade80;
+}
+.wang_alert_success .wang_alert_icon { background: rgba(74, 222, 128, 0.2); }
+.wang_alert_error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.35);
+  color: #f87171;
+}
+.wang_alert_error .wang_alert_icon { background: rgba(248, 113, 113, 0.2); }
+
+/* ========== 连接详情 ========== */
+.wang_detail { margin-top: 28px; }
+.wang_detail_title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #a8b2c7;
+  margin-bottom: 14px;
+}
+.wang_detail_list {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 6px 18px;
+}
+.wang_detail_row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 11px 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+.wang_detail_row:last-child { border-bottom: none; }
+.wang_detail_key { color: #8892a8; flex-shrink: 0; }
+.wang_detail_value {
+  color: #c9d1d9;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  text-align: right;
+  word-break: break-all;
+}
+.wang_detail_empty {
+  padding: 22px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #555e72;
+}
+
+/* ========== 页脚 ========== */
+.wang_footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 12px;
+  color: #555e72;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+.wang_footer_divider { margin: 0 12px; color: #2a3042; }
+
+/* ========== 响应式 ========== */
+@media (max-width: 600px) {
+  .wang_header { padding: 16px 20px; }
+  .wang_main { padding: 32px 16px 60px; }
+  .wang_card { padding: 26px 20px; }
+  .wang_datetime { display: none; }
+}

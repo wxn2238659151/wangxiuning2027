@@ -1,0 +1,335 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-11-30 | 大模型：Kimi-K3.1-Pro
+ *
+ * 科研成果图文列表样式
+ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: #e6ecf5;
+  background:
+    radial-gradient(circle at 12% 4%, rgba(99, 102, 241, 0.2), transparent 34%),
+    radial-gradient(circle at 92% 28%, rgba(236, 72, 153, 0.12), transparent 30%),
+    #0a0e1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wang_header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px max(24px, calc((100vw - 1240px) / 2));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(10, 14, 26, 0.82);
+  backdrop-filter: blur(16px);
+}
+
+.wang_brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wang_brand_logo {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  box-shadow: 0 5px 22px rgba(99, 102, 241, 0.35);
+}
+
+.wang_brand_text { display: flex; flex-direction: column; gap: 3px; }
+.wang_brand_name { font-size: 15px; font-weight: 650; }
+.wang_brand_id { color: #8892a8; font-size: 11px; letter-spacing: 1px; }
+
+.wang_back_link {
+  color: #a8b2c7;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.wang_back_link span { margin-left: 5px; }
+.wang_back_link:hover { color: #fff; }
+
+.wang_main {
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 64px 0 72px;
+}
+
+.wang_hero { max-width: 780px; margin-bottom: 42px; }
+.wang_eyebrow,
+.wang_panel_kicker {
+  margin-bottom: 12px;
+  color: #818cf8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.wang_hero_title {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.wang_hero_highlight {
+  display: block;
+  color: #a5b4fc;
+  background: linear-gradient(120deg, #a5b4fc, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wang_hero_desc {
+  max-width: 650px;
+  margin-top: 20px;
+  color: #94a0b8;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.wang_api_panel {
+  margin-bottom: 56px;
+  padding: 26px 28px;
+  border: 1px solid rgba(129, 140, 248, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.09), rgba(255, 255, 255, 0.025));
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
+}
+
+.wang_api_top,
+.wang_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.wang_panel_kicker { margin-bottom: 7px; font-size: 10px; }
+.wang_panel_title { font-size: 20px; }
+
+.wang_refresh_btn {
+  padding: 10px 18px;
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 10px;
+  color: #c7d2fe;
+  font-size: 13px;
+  background: rgba(99, 102, 241, 0.13);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.wang_refresh_btn:hover:not(:disabled) { background: rgba(99, 102, 241, 0.28); transform: translateY(-1px); }
+.wang_refresh_btn:disabled { opacity: 0.55; cursor: wait; }
+
+.wang_api_address {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.wang_method {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 5px;
+  color: #4ade80;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.wang_api_link {
+  overflow: hidden;
+  color: #c7d2fe;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.wang_api_link:hover { text-decoration: underline; }
+.wang_api_tip { margin-top: 12px; color: #77839a; font-size: 12px; line-height: 1.7; }
+
+.wang_status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 18px;
+  font-size: 12px;
+}
+.wang_status_dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.wang_status_loading { color: #fbbf24; }
+.wang_status_loading .wang_status_dot { animation: wangPulse 1.2s infinite; }
+.wang_status_success { color: #4ade80; }
+.wang_status_error { color: #f87171; }
+
+@keyframes wangPulse {
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.wang_list_section { margin-bottom: 58px; }
+.wang_section_head { margin-bottom: 22px; }
+.wang_section_title { font-size: 23px; }
+.wang_total,
+.wang_json_badge {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: #8e9ab0;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.wang_article_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.wang_article_card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.wang_article_card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(129, 140, 248, 0.4);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+}
+
+.wang_image_wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #111827;
+}
+.wang_article_image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.wang_article_card:hover .wang_article_image { transform: scale(1.035); }
+.wang_image_unavailable {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #6f7b91;
+  font-size: 13px;
+}
+
+.wang_article_body { padding: 20px; }
+.wang_article_meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wang_category {
+  padding: 4px 9px;
+  border-radius: 6px;
+  color: #a5b4fc;
+  font-size: 11px;
+  background: rgba(99, 102, 241, 0.12);
+}
+.wang_date { color: #66738a; font-family: Consolas, monospace; font-size: 11px; }
+
+.wang_article_title {
+  margin-top: 15px;
+  color: #edf2fb;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.wang_article_summary {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 11px;
+  color: #8d99ae;
+  font-size: 13px;
+  line-height: 1.8;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.wang_article_footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #77839a;
+  font-size: 11px;
+}
+.wang_views { flex-shrink: 0; font-family: Consolas, monospace; }
+
+.wang_message {
+  grid-column: 1 / -1;
+  padding: 54px 20px;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #8892a8;
+  text-align: center;
+  font-size: 14px;
+}
+.wang_message_error { color: #f87171; border-color: rgba(248, 113, 113, 0.25); }
+
+.wang_json_data {
+  overflow: auto;
+  max-height: 480px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  color: #b8c5d9;
+  background: rgba(2, 6, 16, 0.78);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wang_footer {
+  padding: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #555e72;
+  text-align: center;
+  font-size: 12px;
+}
+.wang_footer_divider { margin: 0 12px; color: #2a3042; }
+
+@media (max-width: 1000px) {
+  .wang_article_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .wang_header { padding: 15px 20px; }
+  .wang_main { width: calc(100% - 32px); padding: 42px 0 54px; }
+  .wang_hero { margin-bottom: 32px; }
+  .wang_api_panel { padding: 22px 18px; margin-bottom: 44px; }
+  .wang_article_grid { grid-template-columns: 1fr; }
+  .wang_api_address { align-items: flex-start; }
+  .wang_api_link { padding-top: 3px; white-space: normal; word-break: break-all; }
+  .wang_back_link { font-size: 12px; }
+  .wang_section_title { font-size: 20px; }
+  .wang_footer_divider { margin: 0 7px; }
+}

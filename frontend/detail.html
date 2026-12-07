@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  姓名：王秀宁 | 学号：24001010629 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a7f9e">
+  <meta name="description" content="大连景点详情：图片、介绍、开放时间、门票、地址与相似景点推荐。">
+  <title>景点详情 · 大连旅游</title>
+  <link rel="stylesheet" href="css/wang_main.css">
+  <link rel="stylesheet" href="css/wang_detail.css">
+</head>
+<body>
+  <div class="wang_app wang_detail_app" id="wang_app">
+    <!-- ==================== 顶部大图与返回 ==================== -->
+    <section class="wang_detail_hero" aria-label="景点封面">
+      <img class="wang_detail_cover" id="wang_detail_cover" src="images/wang_dalian_xinghai_square.jpg" alt="景点封面">
+      <span class="wang_detail_hero_shade"></span>
+      <header class="wang_detail_topbar">
+        <button class="wang_detail_icon_btn" type="button" id="wang_detail_back" aria-label="返回">
+          <span data-wang-icon="back"></span>
+        </button>
+        <a class="wang_detail_trip_link" href="profile.html#trip" aria-label="我的行程">
+          <span data-wang-icon="calendar"></span>
+          <span class="wang_detail_trip_text">行程</span>
+          <span class="wang_badge" id="wang_detail_trip_count">0</span>
+        </a>
+      </header>
+    </section>
+
+    <!-- ==================== 主体 ==================== -->
+    <main class="wang_main wang_detail_main">
+      <div id="wang_detail_body" aria-live="polite">
+        <div class="wang_detail_skeleton">
+          <div class="wang_skeleton wang_detail_skel_title"></div>
+          <div class="wang_skeleton wang_detail_skel_line"></div>
+          <div class="wang_skeleton wang_detail_skel_line"></div>
+          <div class="wang_skeleton wang_detail_skel_line_short"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="wang_footer wang_detail_footer">
+      <nav class="wang_detail_footer_links" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="list.html">景点列表</a>
+        <a href="search.html">搜索</a>
+        <a href="profile.html">我的</a>
+      </nav>
+      <p>© 2026 王秀宁 · 24001010629 · 大连旅游</p>
+    </footer>
+
+    <!-- ==================== 底部操作栏 ==================== -->
+    <div class="wang_detail_actionbar">
+      <button class="wang_btn wang_btn_ghost wang_detail_fav_btn" type="button" id="wang_detail_fav" disabled>
+        <span data-wang-icon="heart"></span><span class="wang_detail_fav_text">收藏</span>
+      </button>
+      <button class="wang_btn wang_btn_primary wang_detail_add_btn" type="button" id="wang_detail_add" disabled>
+        <span data-wang-icon="calendar"></span>加入行程
+      </button>
+    </div>
+  </div>
+
+  <script src="fonts/wang_icons.js"></script>
+  <script src="js/wang_common.js"></script>
+  <script src="js/wang_recommend.js"></script>
+  <script src="js/wang_detail.js"></script>
+</body>
+</html>

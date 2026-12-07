@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    姓名：王秀宁 | 学号：24001010629 |
+    时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻列表 | 王秀宁 24001010629</title>
+  <link rel="stylesheet" href="css/wang_news.css">
+</head>
+<body>
+  <!-- ==================== 顶部导航 ==================== -->
+  <header class="news_header">
+    <div class="news_header_inner">
+      <a href="index.html" class="news_back_btn">← 返回首页</a>
+      <h1 class="news_title">🚀 科技新闻</h1>
+      <div class="news_header_info">
+        <span class="news_author">王秀宁</span>
+        <span class="news_id">24001010629</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 后端接口信息展示区 ==================== -->
+  <section class="news_api_info">
+    <div class="news_api_info_inner">
+      <h2 class="news_api_title">🔗 后端 API 接口</h2>
+      <div class="news_api_list">
+        <div class="news_api_item">
+          <span class="news_api_method news_api_method_get">GET</span>
+          <span class="news_api_path">/api/news</span>
+          <span class="news_api_desc">获取新闻列表（支持 page/pageSize/category/keyword）</span>
+          <button class="news_api_test_btn" data-api="/api/news">测试</button>
+        </div>
+        <div class="news_api_item">
+          <span class="news_api_method news_api_method_get">GET</span>
+          <span class="news_api_path">/api/news/:id</span>
+          <span class="news_api_desc">获取单条新闻详情</span>
+          <button class="news_api_test_btn" data-api="/api/news/1">测试</button>
+        </div>
+        <div class="news_api_item">
+          <span class="news_api_method news_api_method_get">GET</span>
+          <span class="news_api_path">/api/news/categories</span>
+          <span class="news_api_desc">获取所有新闻分类</span>
+          <button class="news_api_test_btn" data-api="/api/news/categories">测试</button>
+        </div>
+      </div>
+      <pre class="news_api_response" id="news_api_response">点击「测试」按钮查看接口返回数据...</pre>
+    </div>
+  </section>
+
+  <!-- ==================== 筛选搜索栏 ==================== -->
+  <section class="news_filter_bar">
+    <div class="news_filter_inner">
+      <div class="news_filter_group">
+        <label class="news_filter_label">📂 分类：</label>
+        <div class="news_category_list" id="news_category_list">
+          <button class="news_category_btn news_category_active" data-category="">全部</button>
+        </div>
+      </div>
+      <div class="news_filter_group">
+        <label class="news_filter_label">🔍 搜索：</label>
+        <input type="text" id="news_search_input" class="news_search_input" placeholder="输入关键词搜索新闻标题或摘要...">
+        <button class="news_search_btn" id="news_search_btn">搜索</button>
+        <button class="news_search_btn news_reset_btn" id="news_reset_btn">重置</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 统计信息 ==================== -->
+  <div class="news_stats" id="news_stats">
+    共 <strong id="news_total_count">0</strong> 条科技新闻
+  </div>
+
+  <!-- ==================== 新闻列表容器 ==================== -->
+  <main class="news_container">
+    <div class="news_list" id="news_list">
+      <!-- 加载中 -->
+      <div class="news_loading" id="news_loading">
+        <div class="news_spinner"></div>
+        <p>正在加载新闻数据...</p>
+      </div>
+      <!-- 新闻卡片将通过 JS 动态插入 -->
+    </div>
+
+    <!-- 空状态 -->
+    <div class="news_empty" id="news_empty" style="display:none;">
+      <div class="news_empty_icon">📭</div>
+      <p>暂无新闻数据</p>
+    </div>
+  </main>
+
+  <!-- ==================== 分页 ==================== -->
+  <nav class="news_pagination" id="news_pagination">
+    <button class="news_page_btn" id="news_prev_btn" disabled>上一页</button>
+    <span class="news_page_info" id="news_page_info">第 1 页</span>
+    <button class="news_page_btn" id="news_next_btn" disabled>下一页</button>
+  </nav>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="news_footer">
+    <p>© 2026 王秀宁 · 学号 24001010629 · Node.js + Express + MySQL</p>
+  </footer>
+
+  <script src="js/wang_news.js"></script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+/**
+ * 姓名：王秀宁 | 学号：24001010629 |
+ * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ *
+ * 大连旅游移动端 —— 首页样式
+ * 页头品牌、轮播、Canvas 海浪、分类 tab、热门卡片、猜你喜欢横滑
+ */
+
+/* ==================== 1. 页头品牌 ==================== */
+.wang_home_header {
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(238, 246, 248, 0.96));
+}
+
+.wang_home_brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.wang_home_brand_mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--wang_color_white);
+  background: linear-gradient(140deg, var(--wang_color_ocean), var(--wang_color_deep));
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(26, 127, 158, 0.32);
+}
+
+.wang_home_brand_text {
+  min-width: 0;
+}
+
+.wang_home_brand_name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 3px;
+}
+
+.wang_home_brand_sub {
+  margin-top: 1px;
+  overflow: hidden;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--wang_color_muted);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wang_home_search {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(26, 127, 158, 0.08);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.wang_home_search:active {
+  background: rgba(26, 127, 158, 0.16);
+  transform: scale(0.92);
+}
+
+.wang_home_search .wang_icon {
+  width: 21px;
+  height: 21px;
+}
+
+/* ==================== 2. 轮播 ==================== */
+.wang_home_main {
+  padding-top: 12px;
+}
+
+.wang_home_hero {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.wang_home_banner {
+  box-shadow: 0 10px 26px rgba(14, 74, 99, 0.18);
+}
+
+.wang_home_banner_img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wang_home_banner_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 40, 54, 0) 38%, rgba(9, 40, 54, 0.72) 100%);
+  pointer-events: none;
+}
+
+.wang_home_banner_caption {
+  position: absolute;
+  right: 16px;
+  bottom: 30px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--wang_color_white);
+  pointer-events: none;
+}
+
+.wang_home_banner_title {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.wang_home_banner_desc {
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.9;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.wang_home_dots {
+  bottom: 11px;
+  gap: 7px;
+}
+
+.wang_home_dots .wang_banner_dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  animation: wangHomeDotBreathe 2.2s ease-in-out infinite;
+}
+
+.wang_home_dots .wang_banner_dot_active {
+  width: 20px;
+  background: var(--wang_color_white);
+}
+
+@keyframes wangHomeDotBreathe {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.82);
+  }
+}
+
+/* ==================== 3. Canvas 海浪 ==================== */
+.wang_home_wave {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-top: -22px;
+  pointer-events: none;
+}
+
+/* ==================== 4. 分类 tab ==================== */
+.wang_home_tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 2px 1px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wang_home_tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wang_home_tabs .wang_tag {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--wang_color_white);
+  border-color: var(--wang_color_line);
+  color: var(--wang_color_muted);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.wang_home_tabs .wang_tag:active {
+  transform: scale(0.95);
+}
+
+.wang_home_tabs .wang_tag.wang_tag_active {
+  color: var(--wang_color_white);
+  background: linear-gradient(135deg, var(--wang_color_ocean), var(--wang_color_deep));
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(26, 127, 158, 0.26);
+}
+
+/* ==================== 5. 热门景点卡片 ==================== */
+.wang_home_hot_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wang_home_hot_grid > * {
+  min-width: 0;
+}
+
+.wang_home_card {
+  display: flex;
+  flex-direction: column;
+  animation: wangHomeCardIn 0.4s ease backwards;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wang_home_card:active,
+.wang_home_reco_card:active {
+  transform: scale(0.98);
+}
+
+.wang_home_card:nth-child(2) { animation-delay: 0.05s; }
+.wang_home_card:nth-child(3) { animation-delay: 0.1s; }
+.wang_home_card:nth-child(4) { animation-delay: 0.15s; }
+.wang_home_card:nth-child(5) { animation-delay: 0.2s; }
+.wang_home_card:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes wangHomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wang_home_card_cover_wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.wang_home_card .wang_card_body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 10px 11px 12px;
+}
+
+.wang_home_card .wang_card_title {
+  margin-bottom: 3px;
+  font-size: 14px;
+}
+
+.wang_home_card_badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--wang_color_white);
+  background: rgba(9, 40, 54, 0.55);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.wang_home_card .wang_card_desc {
+  font-size: 11px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.wang_home_card_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 7px 0 6px;
+}
+
+.wang_home_card_tags .wang_tag {
+  padding: 1px 7px;
+  font-size: 10px;
+}
+
+.wang_home_card_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  margin-top: auto;
+  font-size: 10.5px;
+  color: var(--wang_color_muted);
+}
+
+.wang_home_card_meta .wang_rating {
+  font-size: 11px;
+}
+
+.wang_home_card_views {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.wang_home_card_views .wang_icon {
+  width: 12px;
+  height: 12px;
+}
+
+.wang_home_card_price {
+  margin-left: auto;
+  max-width: 58%;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wang_color_coral);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 6. 猜你喜欢横滑 ==================== */
+.wang_home_reco_tip {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-size: 10.5px;
+  color: var(--wang_color_ocean);
+  background: rgba(26, 127, 158, 0.09);
+  border-radius: 999px;
+}
+
+.wang_home_reco {
+  display: flex;
+  gap: 11px;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.wang_home_reco::-webkit-scrollbar {
+  display: none;
+}
+
+.wang_home_reco_card {
+  flex: 0 0 65%;
+  scroll-snap-align: start;
+}
+
+.wang_home_reco_card .wang_card_body {
+  padding: 9px 11px 11px;
+}
+
+.wang_home_reco_card .wang_card_title {
+  font-size: 13.5px;
+}
+
+.wang_home_reco_card .wang_card_desc {
+  font-size: 11px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.wang_home_score {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--wang_color_coral);
+}
+
+.wang_home_score::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--wang_color_coral);
+  border-radius: 50%;
+}
+
+/* ==================== 7. 骨架屏 / 空态 ==================== */
+.wang_home_skeleton_card {
+  overflow: hidden;
+  background: var(--wang_color_white);
+  border-radius: var(--wang_radius);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_home_skeleton_card .wang_skeleton_line,
+.wang_home_skeleton_reco .wang_skeleton_line {
+  margin: 10px 12px;
+}
+
+.wang_home_skel_line_long {
+  width: 68%;
+}
+
+.wang_home_skel_line_short {
+  width: 44%;
+}
+
+.wang_home_skeleton_reco {
+  flex: 0 0 65%;
+  overflow: hidden;
+  background: var(--wang_color_white);
+  border-radius: var(--wang_radius);
+  box-shadow: var(--wang_shadow);
+}
+
+.wang_home_loading_text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px 0;
+  font-size: 12px;
+  color: var(--wang_color_muted);
+}
+
+.wang_home_hot_grid .wang_empty {
+  grid-column: 1 / -1;
+}
+
+.wang_home_reco .wang_empty {
+  width: 100%;
+  padding: 30px 16px;
+}
+
+/* ==================== 8. 页脚 ==================== */
+.wang_home_footer {
+  padding-top: 16px;
+  background: transparent;
+  border-top: 1px dashed var(--wang_color_line);
+}
+
+.wang_home_footer_title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--wang_color_deep);
+}
+
+.wang_home_footer_links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin: 8px 0 4px;
+}
+
+.wang_home_footer_links a {
+  font-size: 12px;
+  color: var(--wang_color_ocean);
+}
+
+.wang_home_footer_copy {
+  font-size: 10.5px;
+  color: #9aa9b1;
+}
+
+/* ==================== 9. 响应式 ==================== */
+@media (min-width: 414px) {
+  .wang_home_banner_title { font-size: 23px; }
+  .wang_home_card .wang_card_title { font-size: 15px; }
+  .wang_home_reco_card { flex-basis: 60%; }
+}
+
+@media (min-width: 480px) {
+  .wang_home_hot_grid { gap: 14px; }
+  .wang_home_reco_card { flex-basis: 56%; }
+}
+
+@media (max-width: 340px) {
+  .wang_home_hot_grid { grid-template-columns: minmax(0, 1fr); }
+}
