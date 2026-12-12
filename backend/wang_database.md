@@ -229,3 +229,17 @@ INSERT INTO wang_trips (wang_id, wang_user_id, wang_title, wang_days, wang_items
   (7, 8, '海岛度假两日游', 2, '[{"time":"第1天 10:00","spotName":"棒棰岛","activity":"海水浴场游泳、黑松林里野餐","tip":"岛上补给少，自备食物与防晒用品"},{"time":"第1天 16:00","spotName":"滨海路","activity":"棒棰岛段栈道散步看晚霞","tip":"傍晚蚊虫较多，备好驱蚊液"},{"time":"第2天 09:30","spotName":"金石滩国家旅游度假区","activity":"黄金海岸踏浪、参观地质公园","tip":"沙滩紫外线强，注意防晒补水"}]', 'llm'),
   (8, 2, '大连经典三日游', 3, '[{"time":"第1天 09:00","spotName":"星海广场","activity":"打卡城市地标、海边喂海鸥","tip":"节假日人多，建议早到"},{"time":"第2天 09:00","spotName":"老虎滩海洋公园","activity":"极地馆与欢乐剧场全天游玩","tip":"园内餐饮较贵，可自带简餐"},{"time":"第3天 09:00","spotName":"金石滩国家旅游度假区","activity":"地质公园看海蚀奇观，下午沙滩休闲","tip":"距市区较远，建议乘轻轨前往"}]', 'llm');
 ```
+
+---
+
+## 2026-12-12 重置管理员密码
+
+<!--
+姓名：王秀宁 | 学号：24001010629 | 时间：2026-12-12 | 大模型：Trae
+-->
+
+- 说明：恢复后台管理员鉴权，将 admin 账号密码重置为 admin123，便于演示登录。
+
+```sql
+UPDATE wang_users SET wang_password = 'scrypt$0b70789287509377b4534a943f3d546e$b3197d0925593a34911bcec35e993a839cb238beaaf3123144fc6ffa63bb769a4f697a8b6b78b01efc749fec31f287234e7e59003a58204d4f6efb4682717769' WHERE wang_username = 'admin' AND wang_role = 'admin';
+```
