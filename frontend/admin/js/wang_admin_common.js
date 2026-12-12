@@ -137,8 +137,17 @@
 
   /* ==================== 2. 鉴权 ==================== */
 
-  function wang_guard() {
-    // 后台免登录：无需管理员账号，可直接进入管理端
+  function wang_guard(wang_file) {
+    var wang_user = wang_window.WangApp && wang_window.WangApp.wang_getUser();
+    if (!wang_user || wang_user.role !== 'admin') {
+      var wang_redirect = '/admin/' + (wang_file || wang_currentFile());
+      try {
+        wang_window.location.replace('../login.html?redirect=' + encodeURIComponent(wang_redirect));
+      } catch (wang_navErr) {
+        console.error('[wang-admin] 跳转登录页失败', wang_navErr);
+      }
+      return false;
+    }
     return true;
   }
 
