@@ -64,8 +64,9 @@
     }
 
     wang_dom.wang_tbody.innerHTML = wang_list
-      .map(function (wang_item) {
+      .map(function (wang_item, wang_index) {
         var wang_id = wang_item.wang_id;
+        var wang_seq = (wang_state.wang_page - 1) * wang_state.wang_size + wang_index + 1;
         var wang_username = wang_item.wang_username || '';
         var wang_isAdmin = wang_item.wang_role === 'admin' || wang_username === 'admin';
         var wang_roleText = wang_item.wang_role === 'admin' ? '管理员' : '普通用户';
@@ -85,7 +86,7 @@
 
         return (
           '<tr>' +
-            '<td class="wang_admin_cell_muted">' + wang_id + '</td>' +
+            '<td class="wang_admin_cell_muted">' + wang_seq + '</td>' +
             '<td class="wang_admin_cell_strong">' + WangAdmin.wang_escapeHtml(wang_username) + '</td>' +
             '<td>' + WangAdmin.wang_escapeHtml(wang_item.wang_nickname || '—') + '</td>' +
             '<td><span class="wang_admin_role ' + wang_roleClass + '">' + wang_roleText + '</span></td>' +

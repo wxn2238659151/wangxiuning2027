@@ -69,8 +69,9 @@
     }
 
     var wang_mainRows = [];
-    wang_list.forEach(function (wang_item) {
+    wang_list.forEach(function (wang_item, wang_index) {
       var wang_id = wang_item.wang_id;
+      var wang_seq = (wang_state.wang_page - 1) * wang_state.wang_size + wang_index + 1;
       var wang_items = Array.isArray(wang_item.wang_items) ? wang_item.wang_items : [];
       var wang_username = wang_item.wang_username || '未知用户';
       var wang_nickname = wang_item.wang_nickname || '';
@@ -78,7 +79,7 @@
 
       wang_mainRows.push(
         '<tr data-wang-trip-row="' + wang_id + '">' +
-          '<td class="wang_admin_cell_muted">' + wang_id + '</td>' +
+          '<td class="wang_admin_cell_muted">' + wang_seq + '</td>' +
           '<td>' +
             '<div class="wang_admin_cell_strong">' + WangAdmin.wang_escapeHtml(wang_username) + '</div>' +
             (wang_nickname

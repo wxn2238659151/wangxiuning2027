@@ -50,8 +50,9 @@
     }
 
     wang_dom.wang_tbody.innerHTML = wang_list
-      .map(function (wang_item) {
+      .map(function (wang_item, wang_index) {
         var wang_id = wang_item.wang_id;
+        var wang_seq = (wang_state.wang_page - 1) * wang_state.wang_size + wang_index + 1;
         var wang_name = WangAdmin.wang_escapeHtml(wang_item.wang_name);
         var wang_cover = wang_item.wang_cover_image
           ? '<img class="wang_admin_table_thumb" src="' + WangAdmin.wang_escapeHtml(wang_item.wang_cover_image) +
@@ -62,7 +63,7 @@
 
         return (
           '<tr>' +
-            '<td class="wang_admin_cell_muted">' + wang_id + '</td>' +
+            '<td class="wang_admin_cell_muted">' + wang_seq + '</td>' +
             '<td>' + wang_cover + '</td>' +
             '<td class="wang_admin_cell_strong">' + wang_name + '</td>' +
             '<td><span class="wang_admin_tag">' + WangAdmin.wang_escapeHtml(wang_item.wang_category) + '</span></td>' +
